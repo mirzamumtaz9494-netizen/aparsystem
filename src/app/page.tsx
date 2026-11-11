@@ -1,69 +1,101 @@
-import Image from "next/image";
+import React from 'react';
+import Link from 'next/link';
+import { Phone, MessageCircle, ArrowRight, ShieldCheck, Laptop } from 'lucide-react';
+import HomeHero from '@/components/HomeHero';
+import TrustBadges from '@/components/TrustBadges';
+import ServicesGrid from '@/components/ServicesGrid';
+import FeaturedProducts from '@/components/FeaturedProducts';
+import AMCShowcase from '@/components/AMCShowcase';
+import Testimonials from '@/components/Testimonials';
+import { db } from '@/lib/db';
 
-export default function Home() {
+export default function HomePage() {
+  const products = db.getProducts();
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+    <div className="flex flex-col min-h-screen">
+      {/* 1. Hero with Instant Service Estimator Widget */}
+      <HomeHero />
+
+      {/* 2. Trust Badges & 4 Key Pillars */}
+      <TrustBadges />
+
+      {/* 3. Core Laptop & Desktop Repair Services */}
+      <ServicesGrid />
+
+      {/* 4. Hardware Sales & Certified Refurbished Catalog */}
+      <FeaturedProducts products={products} />
+
+      {/* 5. Custom PC Configurator Showcase Banner */}
+      <section className="py-14 bg-gradient-to-r from-blue-700 via-blue-600 to-indigo-700 text-white relative overflow-hidden">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 flex flex-col md:flex-row items-center justify-between gap-8">
+          <div className="max-w-2xl space-y-3">
+            <span className="text-xs font-bold uppercase tracking-widest bg-white/20 text-white px-3 py-1 rounded-full backdrop-blur-xs">
+              Apar Custom Rig Configurator
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-black tracking-tight">
+              Build Your Dream Gaming PC or 4K AI Workstation
+            </h2>
+            <p className="text-sm text-blue-100 leading-relaxed">
+              Real-time component compatibility engine, live wattage power calculation, laser cable routing, and 24-hour burn-in stress testing.
+            </p>
+          </div>
+
+          <div className="flex items-center gap-3 shrink-0">
+            <Link
+              href="/pc-builder"
+              className="px-6 py-3.5 bg-white text-blue-700 hover:bg-blue-50 active:bg-blue-100 text-xs sm:text-sm font-bold rounded-xl shadow-lg transition flex items-center gap-2"
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+              Launch Custom PC Builder
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      {/* 6. Corporate AMC & Business IT */}
+      <AMCShowcase />
+
+      {/* 7. Verified Reviews & Testimonials */}
+      <Testimonials />
+
+      {/* 8. Emergency Helpdesk & Booking Banner */}
+      <section className="py-12 bg-white border-b border-slate-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="bg-slate-50 border border-slate-200 rounded-3xl p-8 sm:p-10 flex flex-col lg:flex-row items-center justify-between gap-6 shadow-xs">
+            <div className="space-y-2 text-center lg:text-left">
+              <span className="text-xs font-bold text-blue-600 uppercase tracking-widest bg-blue-100/60 px-3 py-1 rounded-full border border-blue-200">
+                Direct Technical Assistance
+              </span>
+              <h3 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
+                Need Fast Doorstep Pickup or On-Site Corporate Assessment?
+              </h3>
+              <p className="text-xs sm:text-sm text-slate-600 max-w-xl">
+                Our senior technicians and field engineers are on standby for emergency breakdown service.
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center justify-center gap-3 shrink-0">
+              <a
+                href="tel:+919820012345"
+                className="inline-flex items-center gap-2 px-5 py-3 bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs rounded-xl transition"
+              >
+                <Phone className="w-4 h-4 text-blue-400" />
+                Call Helpdesk: +91 98200 12345
+              </a>
+              <a
+                href="https://wa.me/919820012345?text=Hello%20Apar%20System,%20I%20need%20technical%20support"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-5 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl shadow-md transition"
+              >
+                <MessageCircle className="w-4 h-4" />
+                Chat on WhatsApp
+              </a>
+            </div>
+          </div>
         </div>
-      </main>
+      </section>
     </div>
   );
 }
