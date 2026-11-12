@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, Suspense } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
+import Link from 'next/link';
 import { 
   Wrench, 
   ShieldCheck, 
@@ -12,7 +13,8 @@ import {
   AlertCircle,
   Truck,
   ArrowRight,
-  ClipboardList
+  Phone,
+  Home
 } from 'lucide-react';
 
 function BookRepairContent() {
@@ -32,7 +34,7 @@ function BookRepairContent() {
   const [pickupAddress, setPickupAddress] = useState('');
 
   const [submitting, setSubmitting] = useState(false);
-  const [createdTicketId, setCreatedTicketId] = useState<string | null>(null);
+  const [submitted, setSubmitted] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   useEffect(() => {
@@ -58,12 +60,12 @@ function BookRepairContent() {
     e.preventDefault();
     setErrorMsg(null);
 
-    if (!customerName || !customerPhone) {
+    if (!customerName.trim() || !customerPhone.trim()) {
       setErrorMsg('Please enter customer name and contact phone number.');
       return;
     }
 
-    if (serviceType === 'DOORSTEP_PICKUP' && !pickupAddress) {
+    if (serviceType === 'DOORSTEP_PICKUP' && !pickupAddress.trim()) {
       setErrorMsg('Please enter complete pickup address for doorstep collection.');
       return;
     }
@@ -71,81 +73,103 @@ function BookRepairContent() {
     setSubmitting(true);
 
     try {
-      const res = await fetch('/api/tickets', {
+      const res = await fetch('/api/service-inquiries', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          customerName,
-          customerPhone,
-          customerEmail,
+          customerName: customerName.trim(),
+          customerPhone: customerPhone.trim(),
+          customerEmail: customerEmail.trim() || undefined,
           serviceType,
-          pickupAddress: serviceType === 'DOORSTEP_PICKUP' ? pickupAddress : undefined,
+          pickupAddress: serviceType === 'DOORSTEP_PICKUP' ? pickupAddress.trim() : undefined,
           deviceType,
           brand,
-          model: model || `${brand} ${deviceType}`,
-          serialNumber: serialNumber || 'Not Provided',
+          model: model.trim() || `${brand} ${deviceType}`,
+          serialNumber: serialNumber.trim() || undefined,
           issueCategory,
-          problemDescription: problemDescription || `Issue with ${issueCategory}`,
-          costEstimate: 0
+          problemDescription: problemDescription.trim() || `Service requested for ${issueCategory}`
         })
       });
 
       const data = await res.json();
       if (!res.ok) {
-        throw new Error(data.error || 'Failed to submit service request');
+        throw new Error(data.error || 'Failed to submit service inquiry');
       }
 
-      setCreatedTicketId(data.id);
+      setSubmitted(true);
     } catch (err: unknown) {
       const message = err instanceof Error ? err.message : String(err);
-      setErrorMsg(message || 'An error occurred while booking. Please try again.');
+      setErrorMsg(message || 'An error occurred while submitting. Please try again.');
     } finally {
       setSubmitting(false);
     }
   };
 
-  if (createdTicketId) {
+  if (submitted) {
     return (
       <div className="max-w-2xl mx-auto py-16 px-4">
-        <div className="bg-white rounded-2xl shadow-xl border border-slate-200 p-8 text-center">
-          <div className="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-4">
+        <div className="bg-white rounded-3xl shadow-xl border border-slate-200 p-8 sm:p-10 text-center">
+          <div className="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-4 shadow-sm">
             <CheckCircle2 className="w-10 h-10" />
           </div>
-          <span className="text-xs font-bold text-emerald-600 bg-emerald-50 px-3 py-1 rounded-full uppercase tracking-wider border border-emerald-200">
-            Booking Confirmed
+          <span className="text-xs font-bold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full uppercase tracking-wider border border-emerald-200">
+            Request Received
           </span>
-          <h2 className="text-2xl font-black text-slate-900 mt-3">
-            Service Request Registered!
+          <h2 className="text-2xl sm:text-3xl font-black text-slate-900 mt-3 tracking-tight">
+            Request Submitted Successfully!
           </h2>
-          <p className="text-sm text-slate-600 mt-2">
-            Your device has been booked in the Apar System repair database. Our technician will review the ticket.
+          <p className="text-base text-slate-700 font-medium mt-3 max-w-lg mx-auto">
+            Thank you, <span className="font-bold text-slate-900">{customerName}</span>! Our team will contact you soon on <span className="font-bold text-blue-600">{customerPhone}</span> to discuss your repair and schedule your appointment.
           </p>
 
-          <div className="my-6 p-5 bg-blue-50/80 rounded-xl border border-blue-200 inline-block">
-            <span className="text-xs text-slate-500 font-semibold uppercase tracking-wider block">Your Ticket Tracking ID</span>
-            <span className="text-3xl font-black text-blue-600 tracking-wider font-mono">{createdTicketId}</span>
+          <div className="my-6 p-5 bg-slate-50 rounded-2xl border border-slate-200 text-left text-xs space-y-2">
+            <div className="flex justify-between border-b border-slate-200 pb-2">
+              <span className="text-slate-500 font-medium">Device:</span>
+              <span className="font-bold text-slate-800">{brand} {deviceType} {model ? `(${model})` : ''}</span>
+            </div>
+            <div className="flex justify-between border-b border-slate-200 pb-2">
+              <span className="text-slate-500 font-medium">Reported Issue:</span>
+              <span className="font-bold text-slate-800">{issueCategory}</span>
+            </div>
+            <div className="flex justify-between border-b border-slate-200 pb-2">
+              <span className="text-slate-500 font-medium">Service Mode:</span>
+              <span className="font-bold text-slate-800">
+                {serviceType === 'DOORSTEP_PICKUP' ? 'Doorstep Insured Pickup' : 'Direct Walk-In to Service Hub'}
+              </span>
+            </div>
+            {serviceType === 'DOORSTEP_PICKUP' && pickupAddress && (
+              <div className="flex justify-between pt-1">
+                <span className="text-slate-500 font-medium">Pickup Address:</span>
+                <span className="font-bold text-slate-800 text-right max-w-xs">{pickupAddress}</span>
+              </div>
+            )}
           </div>
 
-          <p className="text-xs text-slate-500 mb-6">
-            A confirmation SMS/WhatsApp with job sheet reference has been queued for {customerPhone}.
-          </p>
+          <div className="p-4 bg-blue-50/70 rounded-xl border border-blue-200/80 text-xs text-slate-600 mb-6 flex items-center justify-center gap-2">
+            <Phone className="w-4 h-4 text-blue-600 shrink-0" />
+            <span>Need immediate technical assistance? Call direct helpdesk: <strong>+91 98200 12345</strong></span>
+          </div>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
-            <button
-              onClick={() => router.push(`/track-ticket?q=${createdTicketId}`)}
-              className="w-full sm:w-auto px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm rounded-xl shadow-md transition"
+            <Link
+              href="/"
+              className="w-full sm:w-auto px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm rounded-xl shadow-md transition flex items-center justify-center gap-2"
             >
-              Track Ticket Status Now
-            </button>
+              <Home className="w-4 h-4" />
+              Back to Home
+            </Link>
             <button
               onClick={() => {
-                setCreatedTicketId(null);
+                setSubmitted(false);
                 setModel('');
                 setProblemDescription('');
+                setCustomerName('');
+                setCustomerPhone('');
+                setPickupAddress('');
               }}
               className="w-full sm:w-auto px-5 py-3 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm rounded-xl transition"
             >
-              Book Another Service
+              Submit Another Request
             </button>
           </div>
         </div>
@@ -164,7 +188,7 @@ function BookRepairContent() {
             Schedule a Diagnostic or Repair
           </h1>
           <p className="text-sm text-slate-600 mt-2">
-            Walk in to our certified service lab or request an insured doorstep pickup.
+            Walk in to our certified service lab or request doorstep pickup. We will contact you to confirm details.
           </p>
         </div>
 
@@ -202,7 +226,7 @@ function BookRepairContent() {
                     <MapPin className="w-4 h-4 text-blue-600" /> Walk-In to Service Center
                   </h4>
                   <p className="text-xs text-slate-600 mt-1">
-                    Free instant 15-minute bench diagnosis while you wait. Central Tech Hub location.
+                    Free 15-minute bench diagnosis while you wait. Central Tech Hub location.
                   </p>
                 </div>
               </label>
@@ -226,7 +250,7 @@ function BookRepairContent() {
                     <Truck className="w-4 h-4 text-blue-600" /> Doorstep Pickup & Delivery
                   </h4>
                   <p className="text-xs text-slate-600 mt-1">
-                    Insured courier pickup from your home or office. Live status updates.
+                    Insured courier pickup from your home or office. We call you to coordinate timings.
                   </p>
                 </div>
               </label>
@@ -248,13 +272,14 @@ function BookRepairContent() {
                 <select
                   value={deviceType}
                   onChange={(e) => setDeviceType(e.target.value)}
-                  className="w-full text-sm font-semibold bg-slate-50 border border-slate-200 rounded-lg p-2.5 focus:ring-2 focus:ring-blue-600"
+                  className="w-full text-sm font-semibold bg-slate-50 border border-slate-200 text-slate-800 rounded-lg p-2.5 focus:ring-2 focus:ring-blue-600"
                 >
                   <option value="Laptop">Windows Laptop</option>
-                  <option value="MacBook">Apple MacBook (Air / Pro)</option>
-                  <option value="Desktop">Desktop Tower / PC</option>
-                  <option value="All-in-One">All-in-One PC (Dell / HP / iMac)</option>
-                  <option value="Workstation">Dedicated Workstation</option>
+                  <option value="MacBook">Apple MacBook</option>
+                  <option value="Desktop">Desktop PC</option>
+                  <option value="Workstation">High-End Workstation</option>
+                  <option value="All-in-One">All-in-One PC</option>
+                  <option value="Server">Corporate Server</option>
                 </select>
               </div>
 
@@ -265,7 +290,7 @@ function BookRepairContent() {
                 <select
                   value={brand}
                   onChange={(e) => setBrand(e.target.value)}
-                  className="w-full text-sm font-semibold bg-slate-50 border border-slate-200 rounded-lg p-2.5 focus:ring-2 focus:ring-blue-600"
+                  className="w-full text-sm font-semibold bg-slate-50 border border-slate-200 text-slate-800 rounded-lg p-2.5 focus:ring-2 focus:ring-blue-600"
                 >
                   <option value="Dell">Dell</option>
                   <option value="HP">HP</option>
@@ -274,13 +299,13 @@ function BookRepairContent() {
                   <option value="ASUS">ASUS</option>
                   <option value="Acer">Acer</option>
                   <option value="MSI">MSI</option>
-                  <option value="Custom">Custom Built</option>
+                  <option value="Custom">Custom Assembled</option>
                 </select>
               </div>
 
               <div>
                 <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
-                  Model / Series
+                  Model / Series (Optional)
                 </label>
                 <input
                   type="text"
@@ -295,45 +320,47 @@ function BookRepairContent() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
               <div>
                 <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
-                  Primary Issue Category *
-                </label>
-                <select
-                  value={issueCategory}
-                  onChange={(e) => setIssueCategory(e.target.value)}
-                  className="w-full text-sm font-semibold bg-slate-50 border border-slate-200 rounded-lg p-2.5 focus:ring-2 focus:ring-blue-600"
-                >
-                  <option value="Motherboard Chip-Level Repair">Motherboard Chip-Level Repair (Dead / No Power)</option>
-                  <option value="Broken / Flickering Screen">Broken / Flickering Screen Replacement</option>
-                  <option value="Liquid Spill & Ultrasonic Cleaning">Liquid / Coffee Spill Treatment</option>
-                  <option value="SSD & RAM Speed Upgrade">SSD & RAM Speed Upgrade</option>
-                  <option value="Battery / Power Adapter">Battery Backup / Charging Port Fault</option>
-                  <option value="Hinge & Body Fabrication">Hinge Repair / Body Base Fabrication</option>
-                  <option value="Overheating & Thermal Paste">Overheating / Fan Noise / Thermal Service</option>
-                  <option value="Data Recovery & OS Fix">Data Recovery / OS Crashing</option>
-                </select>
-              </div>
-
-              <div>
-                <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
                   Serial Number / Service Tag (Optional)
                 </label>
                 <input
                   type="text"
-                  placeholder="e.g. 7XG89Q2"
+                  placeholder="e.g. 7X9B2K1 or printed beneath laptop"
                   value={serialNumber}
                   onChange={(e) => setSerialNumber(e.target.value)}
-                  className="w-full text-sm font-medium bg-slate-50 border border-slate-200 rounded-lg p-2.5 focus:ring-2 focus:ring-blue-600"
+                  className="w-full text-sm font-medium bg-slate-50 border border-slate-200 rounded-lg p-2.5 focus:ring-2 focus:ring-blue-600 uppercase"
                 />
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
+                  Primary Issue / Service Needed *
+                </label>
+                <select
+                  value={issueCategory}
+                  onChange={(e) => setIssueCategory(e.target.value)}
+                  className="w-full text-sm font-semibold bg-slate-50 border border-slate-200 text-slate-800 rounded-lg p-2.5 focus:ring-2 focus:ring-blue-600"
+                >
+                  <option value="Broken / Flickering Screen">Broken / Flickering Screen</option>
+                  <option value="Motherboard Chip-Level Repair">Motherboard Chip-Level Repair (Dead / No Power)</option>
+                  <option value="Battery / Power Adapter">Battery Drain / Charging Port</option>
+                  <option value="Liquid Spill & Ultrasonic Cleaning">Liquid Spill / Water Damage</option>
+                  <option value="SSD & RAM Speed Upgrade">SSD / RAM Speed Upgrade</option>
+                  <option value="Hinge & Body Fabrication">Broken Hinge / Loose Body</option>
+                  <option value="Overheating & Thermal Paste">Overheating & Fan Noise</option>
+                  <option value="Keyboard / Touchpad Failure">Keyboard / Touchpad Failure</option>
+                  <option value="OS Boot Loop / Blue Screen (BSOD)">OS Boot Loop / Blue Screen (BSOD)</option>
+                  <option value="General Diagnostics">General Comprehensive Inspection</option>
+                </select>
               </div>
             </div>
 
             <div className="mt-4">
               <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
-                Describe the Fault in Detail
+                Detailed Problem Description (Optional)
               </label>
               <textarea
                 rows={3}
-                placeholder="Describe what happened: e.g., laptop doesn't power on after charger sparked, or screen shows white lines after impact..."
+                placeholder="Describe symptoms, when it started, any LED blink codes or recent drops/spills..."
                 value={problemDescription}
                 onChange={(e) => setProblemDescription(e.target.value)}
                 className="w-full text-sm font-medium bg-slate-50 border border-slate-200 rounded-lg p-2.5 focus:ring-2 focus:ring-blue-600"
@@ -365,7 +392,7 @@ function BookRepairContent() {
 
               <div>
                 <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
-                  Phone Number (for SMS & Tracking) *
+                  Phone Number (for Technician Callback) *
                 </label>
                 <input
                   type="tel"
@@ -379,7 +406,7 @@ function BookRepairContent() {
 
               <div>
                 <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
-                  Email Address
+                  Email Address (Optional)
                 </label>
                 <input
                   type="email"
@@ -411,15 +438,15 @@ function BookRepairContent() {
           <div className="pt-6 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4">
             <div className="flex items-center gap-2 text-xs text-slate-600">
               <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
-              <span>Free 15-Minute Diagnostic • Written Warranty Guaranteed</span>
+              <span>Free 15-Minute Diagnostic • Certified Technicians • Genuine Spares</span>
             </div>
 
             <button
               type="submit"
               disabled={submitting}
-              className="w-full sm:w-auto px-8 py-3.5 bg-blue-600 hover:bg-blue-700 active:bg-blue-800 disabled:opacity-50 text-white font-bold text-sm rounded-xl shadow-lg shadow-blue-500/25 transition flex items-center justify-center gap-2"
+              className="w-full sm:w-auto px-10 py-3.5 bg-blue-600 hover:bg-blue-700 active:bg-blue-800 disabled:opacity-50 text-white font-bold text-sm rounded-xl shadow-lg shadow-blue-500/25 transition flex items-center justify-center gap-2"
             >
-              {submitting ? 'Generating Ticket...' : 'Confirm & Generate Ticket'}
+              {submitting ? 'Submitting...' : 'Submit'}
               <ArrowRight className="w-4 h-4" />
             </button>
           </div>

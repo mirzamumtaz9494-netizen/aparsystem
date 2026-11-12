@@ -125,7 +125,7 @@ export default function ServicesPage() {
     },
     {
       q: 'How does your Doorstep Pickup & Delivery work?',
-      a: 'When you book a Doorstep Pickup, our logistics courier arrives with a tamper-evident padded security pouch. You receive an instant digital receipt with Ticket ID. Your laptop is safely transported to our central lab, diagnosed, and returned to your doorstep once ready.'
+      a: 'When you submit a Doorstep Pickup request, our technical support team will contact you directly to confirm your location and preferred pickup time slot. Our courier arrives with a tamper-evident padded security pouch, safely transports your device to our central lab, and returns it once service is completed.'
     }
   ];
 

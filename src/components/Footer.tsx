@@ -142,9 +142,9 @@ export default function Footer() {
         <div className="pt-8 mt-6 border-t border-slate-800 text-xs text-slate-500 flex flex-col md:flex-row items-center justify-between gap-4">
           <p>© 2026 Apar System Solutions Pvt. Ltd. All rights reserved.</p>
           <div className="flex items-center gap-6">
-            <Link href="/track-ticket" className="hover:text-slate-300 transition">Track Ticket</Link>
             <Link href="/amc" className="hover:text-slate-300 transition">Corporate AMC</Link>
-            <Link href="/admin" className="hover:text-slate-300 transition">Technician Portal</Link>
+            <Link href="/services" className="hover:text-slate-300 transition">All Services</Link>
+            <Link href="/products" className="hover:text-slate-300 transition">Hardware Catalog</Link>
             <span>Terms of Service</span>
             <span>Privacy Policy</span>
           </div>

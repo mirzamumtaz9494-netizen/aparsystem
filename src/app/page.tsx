@@ -49,17 +49,8 @@ export default function HomePage() {
                 </div>
                 <div className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                  <span>Live 6-Stage Repair Ticket Status Tracker</span>
+                  <span>Prompt Technical Consultation & Call Support</span>
                 </div>
-              </div>
-
-              <div className="pt-4 flex items-center gap-4">
-                <Link
-                  href="/track-ticket"
-                  className="inline-flex items-center gap-2 text-xs font-bold text-blue-600 hover:text-blue-700 underline"
-                >
-                  Already have a ticket? Track Status <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
               </div>
             </div>
 

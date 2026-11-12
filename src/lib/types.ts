@@ -38,6 +38,23 @@ export interface RepairTicket {
   timeline: RepairTimelineItem[];
 }
 
+export interface ServiceInquiry {
+  id: string;
+  customerName: string;
+  customerPhone: string;
+  customerEmail?: string;
+  serviceType: 'WALK_IN' | 'DOORSTEP_PICKUP';
+  pickupAddress?: string;
+  deviceType: string;
+  brand: string;
+  model?: string;
+  serialNumber?: string;
+  issueCategory: string;
+  problemDescription: string;
+  status: 'NEW' | 'CONTACTED' | 'SCHEDULED';
+  createdAt: string;
+}
+
 export interface Product {
   id: string;
   name: string;

@@ -1,12 +1,13 @@
 import fs from 'fs';
 import path from 'path';
-import { RepairTicket, Product, PCPart, AMCInquiry } from './types';
+import { RepairTicket, Product, PCPart, AMCInquiry, ServiceInquiry } from './types';
 
 interface DatabaseSchema {
   tickets: RepairTicket[];
   products: Product[];
   pcParts: PCPart[];
   amcInquiries: AMCInquiry[];
+  serviceInquiries?: ServiceInquiry[];
 }
 
 const DATA_DIR = path.join(process.cwd(), 'data');
@@ -867,5 +868,27 @@ export const db = {
 
   getAMCInquiries: (): AMCInquiry[] => {
     return ensureDatabase().amcInquiries;
+  },
+
+  // Service Inquiries (Frictionless booking without ticket numbers)
+  createServiceInquiry: (data: Omit<ServiceInquiry, 'id' | 'createdAt' | 'status'>): ServiceInquiry => {
+    const current = ensureDatabase();
+    if (!current.serviceInquiries) {
+      current.serviceInquiries = [];
+    }
+    const newInquiry: ServiceInquiry = {
+      ...data,
+      id: `INQ-${Date.now().toString().slice(-6)}`,
+      createdAt: new Date().toISOString(),
+      status: 'NEW'
+    };
+    current.serviceInquiries.unshift(newInquiry);
+    saveDatabase(current);
+    return newInquiry;
+  },
+
+  getServiceInquiries: (): ServiceInquiry[] => {
+    const current = ensureDatabase();
+    return current.serviceInquiries || [];
   }
 };
