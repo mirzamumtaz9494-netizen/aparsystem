@@ -10,7 +10,9 @@ import {
   ShieldAlert, 
   Building2,
   ArrowRight,
-  Clock
+  Clock,
+  ShieldCheck,
+  CheckCircle2
 } from 'lucide-react';
 
 const SERVICES = [
@@ -20,8 +22,8 @@ const SERVICES = [
     title: 'Motherboard Chip-Level Repair',
     desc: 'Short circuit tracing, dead power rail restoration, charging IC replacement, and BGA reballing.',
     time: '24 - 48 Hours',
-    startingPrice: '₹2,200',
-    tags: ['Dead Laptop', 'No Display', 'MOSFET Burn']
+    warranty: '90-Day Hardware Warranty',
+    tags: ['Dead Laptop', 'No Power', 'BGA Reballing']
   },
   {
     id: 'screen-replace',
@@ -29,17 +31,17 @@ const SERVICES = [
     title: 'Original Screen Replacement',
     desc: 'Full HD, 2K, 4K, 120Hz/144Hz IPS panels with factory zero dead-pixel guarantee and warranty.',
     time: '45 - 90 Mins',
-    startingPrice: '₹2,499',
-    tags: ['Lines on Screen', 'Flickering', 'Cracked Glass']
+    warranty: 'Zero-Dead Pixel Warranty',
+    tags: ['Flickering', 'Cracked Glass', 'Lines on Display']
   },
   {
     id: 'liquid-damage',
     icon: Droplets,
-    title: 'Liquid Spill & Ultrasonic Decontamination',
+    title: 'Liquid Spill & Ultrasonic Care',
     desc: 'Automated chemical wash to neutralize coffee, water, and juice corrosion before trace burnout.',
     time: '24 Hours',
-    startingPrice: '₹1,500',
-    tags: ['Coffee Spill', 'Water Ingress', 'Corrosion Removal']
+    warranty: 'Trace Restoration Care',
+    tags: ['Coffee Spill', 'Water Ingress', 'Corrosion Neutralized']
   },
   {
     id: 'ssd-ram',
@@ -47,8 +49,8 @@ const SERVICES = [
     title: 'SSD & RAM High-Speed Upgrade',
     desc: 'Upgrade sluggish systems to PCIe Gen4 NVMe. Cloned bit-for-bit with corporate BitLocker intact.',
     time: '30 - 60 Mins',
-    startingPrice: '₹2,100',
-    tags: ['10x Faster', 'No Data Loss', 'Gen4 NVMe']
+    warranty: '3-Year Brand Warranty',
+    tags: ['10x Faster', 'Zero Data Loss', 'Gen4 NVMe']
   },
   {
     id: 'battery-power',
@@ -56,8 +58,8 @@ const SERVICES = [
     title: 'Battery & DC Power Jack Service',
     desc: 'OEM certified lithium-polymer battery packs and reinforced soldered DC charging ports.',
     time: '30 Mins',
-    startingPrice: '₹1,899',
-    tags: ['Draining Fast', 'Loose Jack', 'Backup Test']
+    warranty: '6 - 12 Months Warranty',
+    tags: ['Fast Battery Drain', 'Loose Port', 'Backup Tested']
   },
   {
     id: 'hinge-repair',
@@ -65,8 +67,8 @@ const SERVICES = [
     title: 'Laptop Hinge & Body Fabrication',
     desc: 'Industrial epoxy bonding and brass nut anchoring to restore cracked bases without buying new frames.',
     time: '2 - 4 Hours',
-    startingPrice: '₹1,200',
-    tags: ['Stuck Lid', 'Cracked Bezel', 'Reinforced']
+    warranty: 'Structural Reinforcement',
+    tags: ['Stuck Lid', 'Cracked Bezel', 'Brass Insert Nut']
   },
   {
     id: 'data-recovery',
@@ -74,7 +76,7 @@ const SERVICES = [
     title: 'Data Recovery & Enterprise OS Clones',
     desc: 'Recovery from crashed drives, raw partitions, and ransomware locked drives with NDA protection.',
     time: 'Same Day',
-    startingPrice: '₹1,999',
+    warranty: 'Confidentiality NDA Protected',
     tags: ['BitLocker', 'Deleted Files', 'Corrupted OS']
   },
   {
@@ -83,7 +85,7 @@ const SERVICES = [
     title: 'Corporate AMC & IT Infrastructure',
     desc: 'Scheduled monthly hardware maintenance, network tuning, and emergency breakdown SLA contracts.',
     time: 'SLA < 2 Hours',
-    startingPrice: 'Custom Plan',
+    warranty: 'Guaranteed On-Site SLA',
     tags: ['Offices', 'Workstations', 'Dedicated Tech']
   }
 ];
@@ -149,15 +151,15 @@ export default function ServicesGrid() {
                 </div>
 
                 <div className="pt-5 mt-5 border-t border-slate-100 flex items-center justify-between">
-                  <div>
-                    <span className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider block">Estimate</span>
-                    <span className="text-sm font-black text-slate-900">{s.startingPrice}</span>
+                  <div className="flex items-center gap-1.5 text-xs font-semibold text-emerald-700">
+                    <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
+                    <span className="text-[11px] font-bold">{s.warranty}</span>
                   </div>
                   <Link
                     href={`/book-repair?issue=${encodeURIComponent(s.id)}`}
                     className="inline-flex items-center gap-1 text-xs font-bold text-blue-600 hover:text-blue-700 bg-blue-50 hover:bg-blue-100 px-3 py-1.5 rounded-lg transition"
                   >
-                    Book Now <ArrowRight className="w-3 h-3" />
+                    Book Service <ArrowRight className="w-3 h-3" />
                   </Link>
                 </div>
               </div>

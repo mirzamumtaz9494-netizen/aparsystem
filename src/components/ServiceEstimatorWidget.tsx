@@ -2,20 +2,68 @@
 
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { Calculator, ArrowRight, ShieldCheck, Clock, Check } from 'lucide-react';
+import { Wrench, ArrowRight, ShieldCheck, Clock, CheckCircle2, Laptop } from 'lucide-react';
 
-interface EstimateMap {
-  [key: string]: { price: string; time: string; note: string };
+interface ServiceDetailMap {
+  [key: string]: { 
+    serviceName: string;
+    time: string; 
+    warranty: string;
+    scope: string;
+    partsUsed: string;
+  };
 }
 
-const ESTIMATES: EstimateMap = {
-  'screen': { price: '₹2,499', time: '45 - 90 mins', note: 'Original OEM display with 90-day zero-pixel warranty' },
-  'battery': { price: '₹1,899', time: '30 mins', note: 'Grade-A tested battery with 6 to 12 months replacement warranty' },
-  'chip-level': { price: '₹2,200', time: '24 - 48 hours', note: 'Micro-soldering, short-circuit clearing, MOSFET / charging IC rework' },
-  'liquid': { price: '₹1,500', time: '24 hours', note: 'Ultrasonic chemical bath to stop galvanic trace corrosion' },
-  'ssd-upgrade': { price: '₹2,100', time: '60 mins', note: 'Includes 500GB/1TB NVMe Gen4 SSD + full OS cloning without data loss' },
-  'hinge': { price: '₹1,200', time: '2 - 4 hours', note: 'Fabrication and brass insert nut reinforcement without full shell replacement' },
-  'overheating': { price: '₹699', time: '45 mins', note: 'Internal fan deep cleaning + premium Arctic MX-4 thermal paste re-application' }
+const SERVICE_DETAILS: ServiceDetailMap = {
+  'screen': { 
+    serviceName: 'Original Screen & Display Panel Replacement',
+    time: '45 - 90 mins', 
+    warranty: '90-Day Written Warranty',
+    scope: 'Original IPS / 144Hz panels with zero dead-pixel guarantee and precision bezel alignment.',
+    partsUsed: '100% Factory OEM Panels (Dell, HP, Lenovo, Apple)'
+  },
+  'chip-level': { 
+    serviceName: 'Motherboard BGA & Silicon Chip-Level Repair',
+    time: '24 - 48 hours', 
+    warranty: '90-Day Written Warranty',
+    scope: 'Microscopic trace restoration, thermal camera short-circuit isolation, charging IC & MOSFET rework.',
+    partsUsed: 'Original Semiconductor ICs & Capacitors'
+  },
+  'battery': { 
+    serviceName: 'Battery Replacement & DC Jack Service',
+    time: '30 mins (Express)', 
+    warranty: '6 to 12 Months Warranty',
+    scope: 'Grade-A tested battery cells with certified health cycles and reinforced DC charging port soldering.',
+    partsUsed: 'Certified High-Capacity Battery Packs'
+  },
+  'liquid': { 
+    serviceName: 'Liquid Spill & Ultrasonic Decontamination',
+    time: '24 hours', 
+    warranty: 'Hardware Restoration Warranty',
+    scope: 'Multi-stage ultrasonic chemical wash to halt corrosive galvanic oxidation on motherboard traces.',
+    partsUsed: 'Specialized PCB Electronics Solvent'
+  },
+  'ssd-upgrade': { 
+    serviceName: 'High-Speed NVMe SSD & RAM Upgrade',
+    time: '30 - 60 mins', 
+    warranty: '3 to 5 Years Hardware Warranty',
+    scope: 'Upgrade to ultra-fast PCIe Gen4 NVMe with bit-for-bit OS cloning and corporate BitLocker intact.',
+    partsUsed: 'Crucial, Samsung, Western Digital Gen4'
+  },
+  'hinge': { 
+    serviceName: 'Laptop Hinge & Chassis Body Fabrication',
+    time: '2 - 4 hours', 
+    warranty: 'Structural Integrity Warranty',
+    scope: 'Precision brass threaded insert grafting and industrial chemical resin bonding to restore loose lids.',
+    partsUsed: 'Reinforced Brass Nut Mountings'
+  },
+  'overheating': { 
+    serviceName: 'Internal Cooling Overhaul & Thermal Service',
+    time: '45 mins', 
+    warranty: 'Thermal Stability Guarantee',
+    scope: 'Ultra-sonic fan de-dusting, fin array clearing, and premium Arctic MX-4 thermal compound application.',
+    partsUsed: 'Arctic MX-4 High-Density Thermal Paste'
+  }
 };
 
 export default function ServiceEstimatorWidget() {
@@ -24,7 +72,13 @@ export default function ServiceEstimatorWidget() {
   const [brand, setBrand] = useState('Dell');
   const [issue, setIssue] = useState('screen');
 
-  const currentEstimate = ESTIMATES[issue] || { price: '₹999', time: 'Same Day', note: 'Standard diagnostic & hardware audit' };
+  const currentService = SERVICE_DETAILS[issue] || { 
+    serviceName: 'Full Comprehensive Hardware Diagnosis',
+    time: 'Same Day', 
+    warranty: 'Official Written Warranty',
+    scope: 'Bench-level electrical analysis, thermal camera scan, and component audit.',
+    partsUsed: '100% Genuine OEM Spares'
+  };
 
   const handleBookNow = (e: React.FormEvent) => {
     e.preventDefault();
@@ -32,33 +86,40 @@ export default function ServiceEstimatorWidget() {
   };
 
   return (
-    <div className="bg-white rounded-2xl shadow-xl border border-slate-200/80 p-6 sm:p-7 relative overflow-hidden">
-      <div className="flex items-center gap-2 mb-4">
-        <div className="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center font-bold">
-          <Calculator className="w-4 h-4" />
+    <div className="bg-white rounded-3xl shadow-xl border border-slate-200/90 p-6 sm:p-7 relative overflow-hidden">
+      {/* Top Header */}
+      <div className="flex items-center gap-3 mb-5 pb-4 border-b border-slate-100">
+        <div className="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center font-bold shadow-md shadow-blue-500/20">
+          <Wrench className="w-5 h-5" />
         </div>
         <div>
-          <h3 className="text-base font-bold text-slate-900">Instant Repair Cost Estimator</h3>
-          <p className="text-xs text-slate-500">Transparent pricing • No hidden service charges</p>
+          <div className="flex items-center gap-2">
+            <h3 className="text-base font-black text-slate-900 tracking-tight">Quick Service Booking</h3>
+            <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
+              Free 15-Min Audit
+            </span>
+          </div>
+          <p className="text-xs text-slate-500">Select your system & reported issue to schedule certified service</p>
         </div>
       </div>
 
       <form onSubmit={handleBookNow} className="space-y-4">
+        {/* Device & Brand Row */}
         <div className="grid grid-cols-2 gap-3">
           <div>
             <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
-              Device
+              System Type
             </label>
             <select
               value={deviceType}
               onChange={(e) => setDeviceType(e.target.value)}
-              className="w-full text-sm font-semibold bg-slate-50 border border-slate-200 text-slate-800 rounded-lg px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:bg-white"
+              className="w-full text-xs sm:text-sm font-semibold bg-slate-50 border border-slate-200 text-slate-800 rounded-xl px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:bg-white transition"
             >
               <option value="Laptop">Windows Laptop</option>
-              <option value="MacBook">Apple MacBook / Air / Pro</option>
+              <option value="MacBook">Apple MacBook / Pro</option>
               <option value="Desktop">Desktop PC</option>
               <option value="All-in-One">All-in-One PC</option>
-              <option value="Workstation">Custom Workstation</option>
+              <option value="Workstation">Dedicated Workstation</option>
             </select>
           </div>
 
@@ -69,7 +130,7 @@ export default function ServiceEstimatorWidget() {
             <select
               value={brand}
               onChange={(e) => setBrand(e.target.value)}
-              className="w-full text-sm font-semibold bg-slate-50 border border-slate-200 text-slate-800 rounded-lg px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:bg-white"
+              className="w-full text-xs sm:text-sm font-semibold bg-slate-50 border border-slate-200 text-slate-800 rounded-lg px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:bg-white transition"
             >
               <option value="Dell">Dell</option>
               <option value="HP">HP</option>
@@ -83,56 +144,73 @@ export default function ServiceEstimatorWidget() {
           </div>
         </div>
 
+        {/* Issue / Service Dropdown */}
         <div>
           <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
-            Reported Issue
+            Service Required / Issue
           </label>
           <select
             value={issue}
             onChange={(e) => setIssue(e.target.value)}
-            className="w-full text-sm font-semibold bg-slate-50 border border-slate-200 text-slate-800 rounded-lg px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:bg-white"
+            className="w-full text-xs sm:text-sm font-semibold bg-slate-50 border border-slate-200 text-slate-800 rounded-xl px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:bg-white transition"
           >
-            <option value="screen">Broken / Flickering Screen / Lines</option>
+            <option value="screen">Broken / Flickering Screen / Lines on Display</option>
             <option value="chip-level">No Power / Dead Motherboard / Charging Light Off</option>
-            <option value="battery">Battery Not Charging / Drains Fast</option>
-            <option value="liquid">Liquid / Coffee / Water Spill</option>
-            <option value="ssd-upgrade">Slow Speed / SSD & RAM Speed Upgrade</option>
-            <option value="hinge">Broken Hinge / Loose Body Cover</option>
-            <option value="overheating">Overheating / Fan Noise / Sudden Shutdown</option>
+            <option value="battery">Battery Not Charging / Drains Fast / DC Jack</option>
+            <option value="liquid">Liquid / Coffee / Water Spill Cleanup</option>
+            <option value="ssd-upgrade">Slow Performance / SSD & RAM Speed Upgrade</option>
+            <option value="hinge">Broken Hinge / Loose Body Cover / Panel Crack</option>
+            <option value="overheating">Overheating / Fan Noise / Sudden Thermal Shutdown</option>
           </select>
         </div>
 
-        {/* Calculated Output Card */}
-        <div className="bg-blue-50/60 rounded-xl p-4 border border-blue-100 flex items-center justify-between">
-          <div>
-            <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Estimated Cost</span>
-            <div className="flex items-baseline gap-1.5">
-              <span className="text-2xl font-black text-blue-600">Starting {currentEstimate.price}</span>
-              <span className="text-xs text-slate-400 font-medium">+ GST</span>
-            </div>
-            <div className="flex items-center gap-1.5 text-xs text-slate-600 mt-0.5">
-              <Clock className="w-3.5 h-3.5 text-blue-500" />
-              <span>Est. Time: <strong className="text-slate-800">{currentEstimate.time}</strong></span>
+        {/* Service Scope Card (NO COSTS - Pure Service Details) */}
+        <div className="bg-blue-50/70 rounded-2xl p-4 border border-blue-100 space-y-2.5">
+          <div className="flex items-center justify-between">
+            <span className="text-[11px] font-bold text-blue-700 uppercase tracking-wider">
+              Service Scope & Details
+            </span>
+            <div className="flex items-center gap-1 text-[11px] font-bold text-slate-700 bg-white px-2 py-0.5 rounded-md border border-blue-200/60 shadow-2xs">
+              <Clock className="w-3.5 h-3.5 text-blue-600" />
+              <span>Turnaround: {currentService.time}</span>
             </div>
           </div>
 
-          <div className="text-right hidden sm:block">
-            <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700 bg-emerald-100/80 px-2.5 py-1 rounded-full border border-emerald-200">
-              <Check className="w-3 h-3" /> Free Diagnosis
+          <h4 className="text-xs sm:text-sm font-bold text-slate-900 leading-snug">
+            {currentService.serviceName}
+          </h4>
+
+          <p className="text-xs text-slate-600 leading-relaxed">
+            {currentService.scope}
+          </p>
+
+          <div className="pt-2 border-t border-blue-100 flex flex-wrap items-center justify-between gap-2 text-[11px] font-medium text-slate-700">
+            <span className="flex items-center gap-1.5 text-emerald-700 font-bold">
+              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+              {currentService.warranty}
+            </span>
+            <span className="text-slate-500">
+              {currentService.partsUsed}
             </span>
           </div>
         </div>
 
-        <p className="text-[11px] text-slate-500 flex items-center gap-1.5">
-          <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-          {currentEstimate.note}
-        </p>
+        {/* Guarantees */}
+        <div className="flex items-center justify-between text-[11px] text-slate-600 px-1">
+          <span className="flex items-center gap-1">
+            <ShieldCheck className="w-3.5 h-3.5 text-blue-600 shrink-0" />
+            No-Fix, No-Fee Guarantee
+          </span>
+          <span className="text-slate-400">•</span>
+          <span>Walk-in or Doorstep Pickup</span>
+        </div>
 
+        {/* Submit CTA */}
         <button
           type="submit"
-          className="w-full flex items-center justify-center gap-2 py-3 px-4 bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-bold text-sm rounded-xl shadow-md shadow-blue-500/25 transition"
+          className="w-full flex items-center justify-center gap-2 py-3.5 px-4 bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-bold text-xs sm:text-sm rounded-xl shadow-lg shadow-blue-500/25 transition"
         >
-          Book Repair or Doorstep Pickup
+          Book This Service / Free Diagnostics
           <ArrowRight className="w-4 h-4" />
         </button>
       </form>

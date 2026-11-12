@@ -28,8 +28,8 @@ export default function ServicesPage() {
       id: 'chip-level',
       icon: Cpu,
       title: 'Motherboard BGA & Silicon Chip-Level Repair',
-      desc: 'When other centers say "Motherboard must be replaced for ₹35,000+", we repair the faulty capacitors, shorted MOSFETs, charging ICs, or corrupted BIOS chips for a fraction of the cost.',
-      startingPrice: '₹2,200',
+      desc: 'When other centers say "Motherboard must be replaced", we repair the faulty micro-capacitors, shorted MOSFETs, charging ICs, or corrupted BIOS chips for clean component restoration.',
+      warranty: '90-Day Written Warranty',
       time: '24 - 48 Hours',
       features: [
         'Infrared BGA Rework Station for clean chip desoldering',
@@ -43,7 +43,7 @@ export default function ServicesPage() {
       icon: Monitor,
       title: 'Laptop Screen & Panel Replacement',
       desc: 'Factory original IPS, OLED, 144Hz/240Hz gaming panels with 100% color gamut and zero dead-pixel guarantee.',
-      startingPrice: '₹2,499',
+      warranty: 'Zero Dead-Pixel Guarantee',
       time: '45 - 90 Minutes',
       features: [
         'FHD, 2K QHD, 4K UHD, and Retina compatible displays',
@@ -56,8 +56,8 @@ export default function ServicesPage() {
       id: 'liquid-damage',
       icon: Droplets,
       title: 'Liquid Spill & Ultrasonic Decontamination',
-      desc: 'Accidentally spilled tea, water, or coffee? Bringing it in quickly allows us to neutralize acids with ultrasonic chemical immersion before copper traces permanently vaporize.',
-      startingPrice: '₹1,500',
+      desc: 'Spilled tea, water, or coffee? Bringing it in quickly allows us to neutralize acids with ultrasonic chemical immersion before copper traces permanently vaporize.',
+      warranty: 'Trace Decontamination Care',
       time: '24 Hours',
       features: [
         'Multi-stage ultrasonic chemical cleaning tank',
@@ -71,7 +71,7 @@ export default function ServicesPage() {
       icon: HardDrive,
       title: 'SSD High-Speed Upgrade & Data Migration',
       desc: 'Make older laptops run up to 10x faster with ultra-fast PCIe Gen4 NVMe SSDs. We clone your exact operating system, files, and corporate BitLocker intact.',
-      startingPrice: '₹2,100',
+      warranty: '3 to 5 Years Hardware Warranty',
       time: '30 - 60 Minutes',
       features: [
         'Zero data loss byte-level disk cloning',
@@ -85,7 +85,7 @@ export default function ServicesPage() {
       icon: BatteryCharging,
       title: 'Battery Packs & DC Jack Micro-Soldering',
       desc: 'Original replacement batteries for Dell, HP, Lenovo, Apple MacBook, and ASUS with verified battery health cycles.',
-      startingPrice: '₹1,899',
+      warranty: '6 to 12 Months Warranty',
       time: '30 Minutes',
       features: [
         'Genuine Grade-A lithium cells with safety thermal fuses',
@@ -99,7 +99,7 @@ export default function ServicesPage() {
       icon: Wrench,
       title: 'Laptop Hinge & Broken Body Shell Fabrication',
       desc: 'Broken hinges rip out screw mounts from plastic bases. Our precision brass insert grafting and industrial chemical resin restore structural rigidity stronger than factory.',
-      startingPrice: '₹1,200',
+      warranty: 'Reinforced Anchor Warranty',
       time: '2 - 4 Hours',
       features: [
         'Brass threaded nut grafting into base plastics',
@@ -209,9 +209,9 @@ export default function ServicesPage() {
                 </div>
 
                 <div className="pt-6 mt-6 border-t border-slate-100 flex items-center justify-between">
-                  <div>
-                    <span className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider block">Est. Cost</span>
-                    <span className="text-base font-black text-slate-900">Starting {s.startingPrice}</span>
+                  <div className="flex items-center gap-1.5 text-xs font-semibold text-emerald-700">
+                    <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
+                    <span className="text-[11px] font-bold">{s.warranty}</span>
                   </div>
                   <Link
                     href={`/book-repair?issue=${encodeURIComponent(s.id)}`}
