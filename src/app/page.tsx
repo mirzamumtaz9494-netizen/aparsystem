@@ -1,8 +1,9 @@
 import React from 'react';
 import Link from 'next/link';
-import { Phone, MessageCircle, ArrowRight, ShieldCheck, Laptop } from 'lucide-react';
+import { Phone, MessageCircle, ArrowRight, ShieldCheck, Laptop, CheckCircle2, Clock, Wrench } from 'lucide-react';
 import HomeHero from '@/components/HomeHero';
 import TrustBadges from '@/components/TrustBadges';
+import ServiceEstimatorWidget from '@/components/ServiceEstimatorWidget';
 import ServicesGrid from '@/components/ServicesGrid';
 import FeaturedProducts from '@/components/FeaturedProducts';
 import AMCShowcase from '@/components/AMCShowcase';
@@ -14,19 +15,72 @@ export default function HomePage() {
 
   return (
     <div className="flex flex-col min-h-screen">
-      {/* 1. Hero with Instant Service Estimator Widget */}
+      {/* 1. Hero with Interactive Imagery, Video Showcase & Floating Badges */}
       <HomeHero />
 
-      {/* 2. Trust Badges & 4 Key Pillars */}
+      {/* 2. Interactive Service Intake & Diagnostic Scheduling (No Cost Mentioned) */}
+      <section className="py-14 bg-white border-b border-slate-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            {/* Left Info Column */}
+            <div className="lg:col-span-5 space-y-4">
+              <span className="text-xs font-bold text-blue-600 uppercase tracking-widest bg-blue-50 px-3 py-1 rounded-full border border-blue-200">
+                Frictionless Service Intake
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+                Select Your Device & Issue for Free 15-Minute Diagnosis
+              </h2>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                Choose your brand and reported hardware fault to view technical service scope, turnaround times, and reserve a bench slot or doorstep pickup.
+              </p>
+
+              <div className="space-y-2.5 pt-2 text-xs font-semibold text-slate-700">
+                <div className="flex items-center gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                  <span>Free 15-Minute Bench Diagnosis (No-Fix, No-Fee)</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                  <span>100% Genuine OEM Spares with Official Warranty</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                  <span>Doorstep Insured Courier Pickup Across the City</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                  <span>Live 6-Stage Repair Ticket Status Tracker</span>
+                </div>
+              </div>
+
+              <div className="pt-4 flex items-center gap-4">
+                <Link
+                  href="/track-ticket"
+                  className="inline-flex items-center gap-2 text-xs font-bold text-blue-600 hover:text-blue-700 underline"
+                >
+                  Already have a ticket? Track Status <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+              </div>
+            </div>
+
+            {/* Right Widget Column */}
+            <div className="lg:col-span-7">
+              <ServiceEstimatorWidget />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 3. Trust Badges & 4 Key Pillars */}
       <TrustBadges />
 
-      {/* 3. Core Laptop & Desktop Repair Services */}
+      {/* 4. Core Laptop & Desktop Repair Services */}
       <ServicesGrid />
 
-      {/* 4. Hardware Sales & Certified Refurbished Catalog */}
+      {/* 5. Hardware Sales & Certified Refurbished Catalog */}
       <FeaturedProducts products={products} />
 
-      {/* 5. Custom PC Configurator Showcase Banner */}
+      {/* 6. Custom PC Configurator Showcase Banner */}
       <section className="py-14 bg-gradient-to-r from-blue-700 via-blue-600 to-indigo-700 text-white relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 flex flex-col md:flex-row items-center justify-between gap-8">
           <div className="max-w-2xl space-y-3">
@@ -53,13 +107,13 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 6. Corporate AMC & Business IT */}
+      {/* 7. Corporate AMC & Business IT */}
       <AMCShowcase />
 
-      {/* 7. Verified Reviews & Testimonials */}
+      {/* 8. Verified Reviews & Testimonials */}
       <Testimonials />
 
-      {/* 8. Emergency Helpdesk & Booking Banner */}
+      {/* 9. Emergency Helpdesk & Booking Banner */}
       <section className="py-12 bg-white border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="bg-slate-50 border border-slate-200 rounded-3xl p-8 sm:p-10 flex flex-col lg:flex-row items-center justify-between gap-6 shadow-xs">
