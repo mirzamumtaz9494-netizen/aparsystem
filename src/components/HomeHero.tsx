@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { 
   ShieldCheck, 
@@ -11,9 +11,7 @@ import {
   ArrowRight, 
   Truck, 
   Sparkles, 
-  Award, 
   Play, 
-  Pause,
   ChevronLeft, 
   ChevronRight, 
   Laptop, 
@@ -21,8 +19,8 @@ import {
   Video, 
   ImageIcon,
   Maximize2,
-  Volume2,
-  VolumeX,
+  Monitor,
+  Flame,
   X
 } from 'lucide-react';
 
@@ -42,26 +40,27 @@ interface BannerSlide {
   secondaryBtnHref: string;
 }
 
+// 100% Free-to-use, royalty-free high-definition repair slides (Unsplash / Open License)
 const BANNER_SLIDES: BannerSlide[] = [
   {
     id: 'slide-1',
     type: 'image',
-    tabLabel: '01. Certified Hardware Repair',
-    badge: 'ISO 9001:2015 ACCREDITED • OFFICIAL SERVICE & SALES HUB',
-    title: 'Certified Laptop & Desktop Sales, Custom Builds &',
-    highlight: 'Master Chip Repair.',
-    subtitle: 'Official sales of high-performance business notebooks, custom workstations, and certified refurbished systems — paired with a master-level BGA chip repair lab backed by written warranty.',
+    tabLabel: '01. BGA Chip-Level Repair',
+    badge: 'ISO 9001:2015 ACCREDITED • ADVANCED BGA CHIP-LEVEL LAB',
+    title: 'Master Chip-Level Laptop & Desktop',
+    highlight: 'Motherboard Repair.',
+    subtitle: 'Silicon BGA micro-soldering, short-circuit trace restoration, charging IC replacement, and dead motherboard revival backed by a 90-day written warranty.',
     bgMedia: 'https://images.unsplash.com/photo-1597733336794-12d05021d510?w=1920&auto=format&fit=crop&q=85',
     points: [
       'Free 15-Minute Bench Diagnosis',
-      'Silicon BGA Chip Specialists',
-      '100% Genuine OEM Spares',
-      'Doorstep Pickup & Delivery'
+      'Infrared BGA Micro-Soldering Rework',
+      'Thermal Camera Short-Circuit Isolation',
+      '90-Day Written Hardware Warranty'
     ],
-    primaryBtnText: 'Browse Systems & Laptops',
-    primaryBtnHref: '/products',
-    secondaryBtnText: 'Book Service / Free Diagnosis',
-    secondaryBtnHref: '/book-repair'
+    primaryBtnText: 'Book Diagnostic Inspection',
+    primaryBtnHref: '/book-repair?issue=chip-level',
+    secondaryBtnText: 'Explore Chip-Level Services',
+    secondaryBtnHref: '/services'
   },
   {
     id: 'slide-2',
@@ -70,7 +69,7 @@ const BANNER_SLIDES: BannerSlide[] = [
     badge: 'LIVE WORKFLOW DEMONSTRATION • REAL-TIME BENCH SERVICE',
     title: 'Watch Our Silicon-Level Service Lab',
     highlight: 'in Active Motion.',
-    subtitle: 'From microscopic thermal short-circuit detection to ultrasonic chemical decontamination and component rework — see how we restore dead laptops and workstations without expensive board replacements.',
+    subtitle: 'From microscopic thermal short-circuit detection to ultrasonic chemical decontamination and component rework — see our certified technicians in real-time.',
     bgMedia: 'https://www.youtube-nocookie.com/embed/fD3_P_qVb4I?autoplay=1&mute=1&loop=1&playlist=fD3_P_qVb4I&controls=0&showinfo=0&rel=0&modestbranding=1&enablejsapi=1',
     points: [
       'Real-Time Micro-Soldering',
@@ -78,7 +77,7 @@ const BANNER_SLIDES: BannerSlide[] = [
       'Thermal Camera Fault Isolation',
       '24-Hour Stress Testing Certification'
     ],
-    primaryBtnText: 'Schedule Diagnostic Inspection',
+    primaryBtnText: 'Schedule Doorstep Pickup',
     primaryBtnHref: '/book-repair',
     secondaryBtnText: 'Explore All 15+ Services',
     secondaryBtnHref: '/services'
@@ -86,22 +85,42 @@ const BANNER_SLIDES: BannerSlide[] = [
   {
     id: 'slide-3',
     type: 'image',
-    tabLabel: '03. Custom PC & Workstations',
-    badge: 'APAR CUSTOM RIG CONFIGURATOR • GAMING & 4K AI WORKSTATIONS',
-    title: 'Build Your Extreme Performance Workstation or',
-    highlight: 'Custom PC Rig.',
-    subtitle: 'Live component socket compatibility validation, dynamic peak wattage calculation, clean laser cable routing, and 24-hour FurMark stress testing certification.',
+    tabLabel: '03. Screen & Hinge Fabrication',
+    badge: 'OEM CERTIFIED SPARES • ZERO DEAD-PIXEL GUARANTEE',
+    title: 'Original Screen Replacement & Precision',
+    highlight: 'Hinge Body Fabrication.',
+    subtitle: 'Factory-sealed FHD, 2K, 4K, and 144Hz IPS display panels installed in under 45 minutes. Reinforced brass threaded nut grafting to restore cracked laptop hinges without full shell replacement.',
+    bgMedia: 'https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?w=1920&auto=format&fit=crop&q=85',
+    points: [
+      '45-Minute Same-Day Screen Swaps',
+      '100% Factory OEM Display Panels',
+      'Reinforced Brass Hinge Anchoring',
+      'Grade-A Certified Battery Packs'
+    ],
+    primaryBtnText: 'Book Screen or Hinge Service',
+    primaryBtnHref: '/book-repair?issue=screen',
+    secondaryBtnText: 'View All Laptop Repairs',
+    secondaryBtnHref: '/services'
+  },
+  {
+    id: 'slide-4',
+    type: 'image',
+    tabLabel: '04. Desktop & Thermal Overhaul',
+    badge: 'THERMAL LAB • DESKTOP & WORKSTATION HARDWARE SERVICE',
+    title: 'Desktop Hardware Diagnostics, Thermal Overhaul &',
+    highlight: 'Power Rail Servicing.',
+    subtitle: 'Eliminate thermal throttling and random shutdowns. Arctic MX-4 compound reapplication, deep fan ultrasonic de-dusting, power supply voltage testing, and PCIe diagnostic audits.',
     bgMedia: 'https://images.unsplash.com/photo-1587202372775-e229f172b9d7?w=1920&auto=format&fit=crop&q=85',
     points: [
-      'Intel 14th Gen & AMD Ryzen 7000/8000',
-      'NVIDIA RTX 40-Series Graphics',
-      'AIO Liquid Cooling & Custom Loops',
-      '3-Year Comprehensive Onsite Warranty'
+      'Overheating & Fan Noise Elimination',
+      'Arctic MX-4 High-Density Paste Application',
+      'SMPS Power Supply & Rail Diagnostics',
+      'Corporate Fleet Preventative Maintenance'
     ],
-    primaryBtnText: 'Launch Custom PC Builder',
-    primaryBtnHref: '/pc-builder',
-    secondaryBtnText: 'Explore Pre-Built Workstations',
-    secondaryBtnHref: '/products?category=workstations'
+    primaryBtnText: 'Schedule Desktop Diagnostic',
+    primaryBtnHref: '/book-repair?deviceType=Desktop',
+    secondaryBtnText: 'Corporate AMC Inquiries',
+    secondaryBtnHref: '/amc'
   }
 ];
 
@@ -161,7 +180,7 @@ export default function HomeHero() {
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                   />
                   {/* High-Tech Dark Gradient Overlay for perfect typography contrast */}
-                  <div className="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/80 to-slate-950/40"></div>
+                  <div className="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/85 to-slate-950/45"></div>
                   <div className="absolute inset-0 bg-slate-950/40"></div>
                 </div>
               </div>
@@ -182,7 +201,7 @@ export default function HomeHero() {
                 className="w-full h-full object-cover transform scale-105 transition-transform duration-10000 ease-out"
               />
               {/* High-Contrast Gradient Overlays */}
-              <div className="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/85 to-slate-950/40"></div>
+              <div className="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/85 to-slate-950/45"></div>
               <div className="absolute inset-0 bg-slate-950/30"></div>
             </div>
           );
@@ -191,7 +210,7 @@ export default function HomeHero() {
 
       {/* ================= FOREGROUND BANNER CONTENT LAYER ================= */}
       <div className="relative z-20 w-full h-full flex flex-col justify-between py-8 sm:py-12">
-        {/* Top Spacer / Status Pill */}
+        {/* Top Status Pill */}
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-900/80 backdrop-blur-md border border-white/20 text-blue-400 text-xs font-bold tracking-wide shadow-lg">
             <Sparkles className="w-3.5 h-3.5 text-blue-400" />
@@ -263,13 +282,13 @@ export default function HomeHero() {
         {/* Bottom Bar: Tab Switcher & Trust Metrics */}
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pt-4">
           <div className="flex flex-col md:flex-row items-center justify-between gap-4 border-t border-white/15 pt-4">
-            {/* Slide Category Buttons (100% width clickable tabs) */}
+            {/* Slide Category Buttons (4 free-to-use repair tabs) */}
             <div className="flex items-center gap-2 overflow-x-auto w-full md:w-auto scrollbar-none pb-1">
               {BANNER_SLIDES.map((s, index) => (
                 <button
                   key={s.id}
                   onClick={() => goToSlide(index)}
-                  className={`text-xs font-bold px-4 py-2 rounded-xl transition flex items-center gap-2 whitespace-nowrap ${
+                  className={`text-xs font-bold px-3.5 py-2 rounded-xl transition flex items-center gap-2 whitespace-nowrap ${
                     index === currentSlide
                       ? 'bg-blue-600 text-white shadow-md'
                       : 'bg-white/10 text-slate-300 hover:bg-white/20 hover:text-white backdrop-blur-xs'
