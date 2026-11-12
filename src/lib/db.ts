@@ -685,42 +685,60 @@ const INITIAL_AMC: AMCInquiry[] = [
   }
 ];
 
+let memoryDb: DatabaseSchema | null = null;
+
 function ensureDatabase(): DatabaseSchema {
-  if (!fs.existsSync(DATA_DIR)) {
-    fs.mkdirSync(DATA_DIR, { recursive: true });
+  if (memoryDb) {
+    return memoryDb;
   }
 
-  if (!fs.existsSync(DB_FILE)) {
-    const initialData: DatabaseSchema = {
-      tickets: INITIAL_TICKETS,
-      products: INITIAL_PRODUCTS,
-      pcParts: INITIAL_PARTS,
-      amcInquiries: INITIAL_AMC
-    };
-    fs.writeFileSync(DB_FILE, JSON.stringify(initialData, null, 2), 'utf-8');
-    return initialData;
-  }
+  const initialData: DatabaseSchema = {
+    tickets: INITIAL_TICKETS,
+    products: INITIAL_PRODUCTS,
+    pcParts: INITIAL_PARTS,
+    amcInquiries: INITIAL_AMC,
+    serviceInquiries: []
+  };
 
   try {
+    if (!fs.existsSync(DATA_DIR)) {
+      fs.mkdirSync(DATA_DIR, { recursive: true });
+    }
+
+    if (!fs.existsSync(DB_FILE)) {
+      try {
+        fs.writeFileSync(DB_FILE, JSON.stringify(initialData, null, 2), 'utf-8');
+      } catch {
+        // Filesystem is read-only (e.g. Vercel serverless)
+      }
+      memoryDb = initialData;
+      return initialData;
+    }
+
     const raw = fs.readFileSync(DB_FILE, 'utf-8');
-    return JSON.parse(raw) as DatabaseSchema;
+    const parsed = JSON.parse(raw) as DatabaseSchema;
+    if (!parsed.serviceInquiries) {
+      parsed.serviceInquiries = [];
+    }
+    memoryDb = parsed;
+    return parsed;
   } catch {
-    const initialData: DatabaseSchema = {
-      tickets: INITIAL_TICKETS,
-      products: INITIAL_PRODUCTS,
-      pcParts: INITIAL_PARTS,
-      amcInquiries: INITIAL_AMC
-    };
-    fs.writeFileSync(DB_FILE, JSON.stringify(initialData, null, 2), 'utf-8');
+    memoryDb = initialData;
     return initialData;
   }
 }
 
 function saveDatabase(data: DatabaseSchema): void {
-  if (!fs.existsSync(DATA_DIR)) {
-    fs.mkdirSync(DATA_DIR, { recursive: true });
+  memoryDb = data;
+  try {
+    if (!fs.existsSync(DATA_DIR)) {
+      fs.mkdirSync(DATA_DIR, { recursive: true });
+    }
+    fs.writeFileSync(DB_FILE, JSON.stringify(data, null, 2), 'utf-8');
+  } catch (err) {
+    // Graceful fallback for read-only serverless runtimes like Vercel
+    console.warn('Filesystem write bypassed on read-only runtime; data preserved in memory:', err);
   }
-  fs.writeFileSync(DB_FILE, JSON.stringify(data, null, 2), 'utf-8');
 }
 
 export const db = {

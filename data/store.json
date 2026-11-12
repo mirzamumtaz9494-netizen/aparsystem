@@ -651,5 +651,23 @@
       "status": "PROPOSAL_SENT",
       "createdAt": "2026-11-08T10:00:00Z"
     }
+  ],
+  "serviceInquiries": [
+    {
+      "customerName": "mirza mumtaz",
+      "customerPhone": "9494252052",
+      "customerEmail": "mirzamumtaz9494@gmail.com",
+      "serviceType": "WALK_IN",
+      "pickupAddress": "",
+      "deviceType": "Desktop",
+      "brand": "Dell",
+      "model": "Dell Desktop",
+      "serialNumber": "",
+      "issueCategory": "SSD & RAM Speed Upgrade",
+      "problemDescription": "test",
+      "id": "INQ-735445",
+      "createdAt": "2026-11-12T05:35:35.446Z",
+      "status": "NEW"
+    }
   ]
 }
