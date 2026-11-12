@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { 
   ShieldCheck, 
@@ -19,341 +19,373 @@ import {
   Laptop, 
   Layers, 
   Video, 
-  Image as ImageIcon 
+  ImageIcon,
+  Maximize2,
+  Volume2,
+  VolumeX,
+  X
 } from 'lucide-react';
 
-interface Slide {
+interface BannerSlide {
   id: string;
   type: 'image' | 'video';
-  title: string;
-  subtitle: string;
-  mediaSrc: string; // Image URL or Video Embed URL
+  tabLabel: string;
   badge: string;
-  stat: string;
-  category: string;
+  title: string;
+  highlight: string;
+  subtitle: string;
+  bgMedia: string;
+  points: string[];
+  primaryBtnText: string;
+  primaryBtnHref: string;
+  secondaryBtnText: string;
+  secondaryBtnHref: string;
 }
 
-const SLIDES: Slide[] = [
+const BANNER_SLIDES: BannerSlide[] = [
   {
     id: 'slide-1',
     type: 'image',
-    category: 'Hardware Repair',
-    title: 'Motherboard BGA & Silicon Chip-Level Lab',
-    subtitle: 'Microscopic trace restoration, thermal camera short-circuit isolation & IC rework.',
-    mediaSrc: 'https://images.unsplash.com/photo-1597733336794-12d05021d510?w=1200&auto=format&fit=crop&q=80',
-    badge: 'Station #1: Micro-Soldering Active',
-    stat: '90-Day Written Warranty'
+    tabLabel: '01. Certified Hardware Repair',
+    badge: 'ISO 9001:2015 ACCREDITED • OFFICIAL SERVICE & SALES HUB',
+    title: 'Certified Laptop & Desktop Sales, Custom Builds &',
+    highlight: 'Master Chip Repair.',
+    subtitle: 'Official sales of high-performance business notebooks, custom workstations, and certified refurbished systems — paired with a master-level BGA chip repair lab backed by written warranty.',
+    bgMedia: 'https://images.unsplash.com/photo-1597733336794-12d05021d510?w=1920&auto=format&fit=crop&q=85',
+    points: [
+      'Free 15-Minute Bench Diagnosis',
+      'Silicon BGA Chip Specialists',
+      '100% Genuine OEM Spares',
+      'Doorstep Pickup & Delivery'
+    ],
+    primaryBtnText: 'Browse Systems & Laptops',
+    primaryBtnHref: '/products',
+    secondaryBtnText: 'Book Service / Free Diagnosis',
+    secondaryBtnHref: '/book-repair'
   },
   {
     id: 'slide-2',
     type: 'video',
-    category: 'Service Video',
-    title: 'Inside Apar System Service Lab & Rework',
-    subtitle: 'Watch our certified technicians diagnose dead motherboards & ultrasonic clean in real time.',
-    mediaSrc: 'https://www.youtube-nocookie.com/embed/fD3_P_qVb4I?rel=0&modestbranding=1&enablejsapi=1',
-    badge: 'Video Tour: Diagnostic in Action',
-    stat: 'Free 15-Minute Bench Diagnosis'
+    tabLabel: '02. Service Lab in Motion (Video)',
+    badge: 'LIVE WORKFLOW DEMONSTRATION • REAL-TIME BENCH SERVICE',
+    title: 'Watch Our Silicon-Level Service Lab',
+    highlight: 'in Active Motion.',
+    subtitle: 'From microscopic thermal short-circuit detection to ultrasonic chemical decontamination and component rework — see how we restore dead laptops and workstations without expensive board replacements.',
+    bgMedia: 'https://www.youtube-nocookie.com/embed/fD3_P_qVb4I?autoplay=1&mute=1&loop=1&playlist=fD3_P_qVb4I&controls=0&showinfo=0&rel=0&modestbranding=1&enablejsapi=1',
+    points: [
+      'Real-Time Micro-Soldering',
+      'Ultrasonic Chemical Decontamination',
+      'Thermal Camera Fault Isolation',
+      '24-Hour Stress Testing Certification'
+    ],
+    primaryBtnText: 'Schedule Diagnostic Inspection',
+    primaryBtnHref: '/book-repair',
+    secondaryBtnText: 'Explore All 15+ Services',
+    secondaryBtnHref: '/services'
   },
   {
     id: 'slide-3',
     type: 'image',
-    category: 'Custom Desktops',
-    title: 'High-Performance Custom PC Assembly',
-    subtitle: 'Precision laser cable routing, AIO liquid cooling & 24hr stress-tested gaming & AI rigs.',
-    mediaSrc: 'https://images.unsplash.com/photo-1587202372775-e229f172b9d7?w=1200&auto=format&fit=crop&q=80',
-    badge: 'Custom Rig Configurator Lab',
-    stat: '3-Year Comprehensive Warranty'
+    tabLabel: '03. Custom PC & Workstations',
+    badge: 'APAR CUSTOM RIG CONFIGURATOR • GAMING & 4K AI WORKSTATIONS',
+    title: 'Build Your Extreme Performance Workstation or',
+    highlight: 'Custom PC Rig.',
+    subtitle: 'Live component socket compatibility validation, dynamic peak wattage calculation, clean laser cable routing, and 24-hour FurMark stress testing certification.',
+    bgMedia: 'https://images.unsplash.com/photo-1587202372775-e229f172b9d7?w=1920&auto=format&fit=crop&q=85',
+    points: [
+      'Intel 14th Gen & AMD Ryzen 7000/8000',
+      'NVIDIA RTX 40-Series Graphics',
+      'AIO Liquid Cooling & Custom Loops',
+      '3-Year Comprehensive Onsite Warranty'
+    ],
+    primaryBtnText: 'Launch Custom PC Builder',
+    primaryBtnHref: '/pc-builder',
+    secondaryBtnText: 'Explore Pre-Built Workstations',
+    secondaryBtnHref: '/products?category=workstations'
   }
 ];
 
 export default function HomeHero() {
   const [currentSlide, setCurrentSlide] = useState(0);
-  const [isPlayingVideo, setIsPlayingVideo] = useState(false);
-  const [autoPlay, setAutoPlay] = useState(true);
+  const [isPaused, setIsPaused] = useState(false);
+  const [videoModalOpen, setVideoModalOpen] = useState(false);
 
-  // Auto-advance slides every 6 seconds unless user paused or watching video
+  // Auto-play timer (slides advance every 7.5 seconds)
   useEffect(() => {
-    if (!autoPlay || isPlayingVideo) return;
-    const timer = setInterval(() => {
-      setCurrentSlide((prev) => (prev + 1) % SLIDES.length);
-    }, 6500);
-    return () => clearInterval(timer);
-  }, [autoPlay, isPlayingVideo]);
+    if (isPaused || videoModalOpen) return;
+    const interval = setInterval(() => {
+      setCurrentSlide((prev) => (prev + 1) % BANNER_SLIDES.length);
+    }, 7500);
+    return () => clearInterval(interval);
+  }, [isPaused, videoModalOpen]);
 
   const nextSlide = () => {
-    setIsPlayingVideo(false);
-    setCurrentSlide((prev) => (prev + 1) % SLIDES.length);
+    setCurrentSlide((prev) => (prev + 1) % BANNER_SLIDES.length);
   };
 
   const prevSlide = () => {
-    setIsPlayingVideo(false);
-    setCurrentSlide((prev) => (prev - 1 + SLIDES.length) % SLIDES.length);
+    setCurrentSlide((prev) => (prev - 1 + BANNER_SLIDES.length) % BANNER_SLIDES.length);
   };
 
   const goToSlide = (idx: number) => {
-    setIsPlayingVideo(false);
     setCurrentSlide(idx);
   };
 
-  const active = SLIDES[currentSlide];
+  const slide = BANNER_SLIDES[currentSlide];
 
   return (
-    <section className="relative overflow-hidden bg-gradient-to-b from-slate-50 via-white to-slate-50/50 py-12 lg:py-16 border-b border-slate-200">
-      {/* Background Grid Pattern */}
-      <div className="absolute inset-0 opacity-[0.03] pointer-events-none bg-[radial-gradient(#2563eb_1px,transparent_1px)] [background-size:16px_16px]"></div>
+    <section 
+      className="relative w-full h-[620px] sm:h-[660px] lg:h-[700px] overflow-hidden bg-slate-950 text-white select-none"
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+    >
+      {/* ================= BACKGROUND MEDIA LAYER ================= */}
+      <div className="absolute inset-0 w-full h-full">
+        {BANNER_SLIDES.map((s, index) => {
+          const isActive = index === currentSlide;
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          {/* Left Column: Headlines & Value Propositions (6.5 Cols) */}
-          <div className="lg:col-span-7 space-y-6">
-            {/* Top Badge */}
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-xs font-bold tracking-wide">
-              <Sparkles className="w-3.5 h-3.5 text-blue-600" />
-              <span>OFFICIAL IT HARDWARE & CERTIFIED SERVICE HUB</span>
+          if (s.type === 'video') {
+            return (
+              <div
+                key={s.id}
+                className={`absolute inset-0 w-full h-full transition-opacity duration-1000 ${
+                  isActive ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'
+                }`}
+              >
+                {/* 100% Full-Width Responsive Video Background */}
+                <div className="relative w-full h-full overflow-hidden">
+                  <iframe
+                    className="absolute top-1/2 left-1/2 w-[180%] h-[180%] -translate-x-1/2 -translate-y-1/2 pointer-events-none"
+                    src={s.bgMedia}
+                    title="Apar System Service Lab Video Tour"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  />
+                  {/* High-Tech Dark Gradient Overlay for perfect typography contrast */}
+                  <div className="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/80 to-slate-950/40"></div>
+                  <div className="absolute inset-0 bg-slate-950/40"></div>
+                </div>
+              </div>
+            );
+          }
+
+          return (
+            <div
+              key={s.id}
+              className={`absolute inset-0 w-full h-full transition-opacity duration-1000 ${
+                isActive ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'
+              }`}
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={s.bgMedia}
+                alt={s.title}
+                className="w-full h-full object-cover transform scale-105 transition-transform duration-10000 ease-out"
+              />
+              {/* High-Contrast Gradient Overlays */}
+              <div className="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/85 to-slate-950/40"></div>
+              <div className="absolute inset-0 bg-slate-950/30"></div>
             </div>
+          );
+        })}
+      </div>
 
-            {/* Main Headline */}
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight leading-[1.15]">
-              Certified <span className="text-blue-600">Laptop & Desktop</span> Sales, Custom Builds & Master Chip Repair.
+      {/* ================= FOREGROUND BANNER CONTENT LAYER ================= */}
+      <div className="relative z-20 w-full h-full flex flex-col justify-between py-8 sm:py-12">
+        {/* Top Spacer / Status Pill */}
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-900/80 backdrop-blur-md border border-white/20 text-blue-400 text-xs font-bold tracking-wide shadow-lg">
+            <Sparkles className="w-3.5 h-3.5 text-blue-400" />
+            <span>{slide.badge}</span>
+          </div>
+        </div>
+
+        {/* Center Main Headline & Information */}
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full my-auto">
+          <div className="max-w-3xl space-y-5">
+            <h1 className="text-3xl sm:text-4xl lg:text-6xl font-black text-white tracking-tight leading-[1.12] drop-shadow-lg">
+              {slide.title} <span className="text-blue-500 drop-shadow-md">{slide.highlight}</span>
             </h1>
 
-            {/* Subtitle */}
-            <p className="text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
-              Official sales of high-performance corporate laptops, custom workstations, and certified refurbished systems — paired with a master-level BGA chip repair lab backed by written warranty.
+            <p className="text-sm sm:text-base lg:text-lg text-slate-200 leading-relaxed max-w-2xl font-normal drop-shadow-sm">
+              {slide.subtitle}
             </p>
 
-            {/* Trust Points Checklist */}
-            <div className="grid grid-cols-2 gap-3 pt-1">
-              <div className="flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-800">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                <span>Free 15-Minute Diagnosis</span>
-              </div>
-              <div className="flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-800">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                <span>Silicon BGA Chip Specialists</span>
-              </div>
-              <div className="flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-800">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                <span>100% Genuine OEM Spares</span>
-              </div>
-              <div className="flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-800">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                <span>Doorstep Pickup & Delivery</span>
-              </div>
+            {/* Feature Bullets */}
+            <div className="grid grid-cols-2 gap-3 pt-1 max-w-xl">
+              {slide.points.map((pt, pIdx) => (
+                <div key={pIdx} className="flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-100 drop-shadow-xs">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+                  <span>{pt}</span>
+                </div>
+              ))}
             </div>
 
             {/* Action CTAs */}
-            <div className="flex flex-wrap items-center gap-3 pt-2">
+            <div className="flex flex-wrap items-center gap-4 pt-3">
               <Link
-                href="/products"
-                className="inline-flex items-center gap-2 px-6 py-3.5 bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-bold text-xs sm:text-sm rounded-xl shadow-lg shadow-blue-500/25 transition"
+                href={slide.primaryBtnHref}
+                className="inline-flex items-center gap-2 px-6 py-3.5 bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-bold text-xs sm:text-sm rounded-xl shadow-xl shadow-blue-600/30 transition transform hover:-translate-y-0.5"
               >
-                <Laptop className="w-4 h-4" />
-                Browse Systems & Laptops
+                {slide.primaryBtnText}
                 <ArrowRight className="w-4 h-4" />
               </Link>
-              
-              <button
-                type="button"
-                onClick={() => {
-                  goToSlide(1); // Jump to video slide
-                  setIsPlayingVideo(true);
-                }}
-                className="inline-flex items-center gap-2 px-5 py-3.5 bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs sm:text-sm rounded-xl shadow-md transition group"
-              >
-                <span className="w-6 h-6 rounded-full bg-blue-600 text-white flex items-center justify-center group-hover:scale-110 transition">
-                  <Play className="w-3 h-3 fill-white ml-0.5" />
-                </span>
-                Watch Service Video (Slide 2)
-              </button>
 
               <Link
-                href="/book-repair"
-                className="inline-flex items-center gap-1.5 px-4 py-3.5 text-xs sm:text-sm font-bold text-slate-700 hover:text-blue-600 transition"
+                href={slide.secondaryBtnHref}
+                className="inline-flex items-center gap-2 px-5 py-3.5 bg-white/10 hover:bg-white/20 active:bg-white/30 text-white font-bold text-xs sm:text-sm rounded-xl border border-white/30 backdrop-blur-md transition"
               >
-                <Wrench className="w-4 h-4 text-slate-400" />
-                Book Service
+                {slide.secondaryBtnText}
               </Link>
-            </div>
 
-            {/* Social Proof & Trust Badges */}
-            <div className="pt-4 border-t border-slate-200/80 flex items-center gap-6 flex-wrap">
-              <div className="flex items-center gap-2">
-                <div className="flex text-amber-400">
-                  {[...Array(5)].map((_, i) => (
-                    <Star key={i} className="w-4 h-4 fill-amber-400" />
-                  ))}
-                </div>
-                <span className="text-xs font-bold text-slate-900">4.9 / 5.0</span>
-                <span className="text-xs text-slate-500">(1,240+ Google Reviews)</span>
-              </div>
-
-              <div className="flex items-center gap-4 text-xs font-semibold text-slate-600">
-                <span className="flex items-center gap-1.5">
-                  <ShieldCheck className="w-4 h-4 text-blue-600" /> 12,000+ Repaired
-                </span>
-                <span className="flex items-center gap-1.5">
-                  <Truck className="w-4 h-4 text-blue-600" /> Same-Day Dispatch
-                </span>
-                <span className="flex items-center gap-1.5">
-                  <Award className="w-4 h-4 text-emerald-600" /> ISO Certified
-                </span>
-              </div>
+              {slide.type === 'video' ? (
+                <button
+                  type="button"
+                  onClick={() => setVideoModalOpen(true)}
+                  className="inline-flex items-center gap-2 px-4 py-3 text-xs sm:text-sm font-bold text-emerald-400 hover:text-emerald-300 bg-slate-900/60 border border-emerald-500/30 rounded-xl backdrop-blur-md transition"
+                >
+                  <Maximize2 className="w-4 h-4" />
+                  Fullscreen Video & Audio
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => goToSlide(1)}
+                  className="inline-flex items-center gap-2 px-4 py-3 text-xs sm:text-sm font-bold text-blue-300 hover:text-white transition"
+                >
+                  <Play className="w-3.5 h-3.5 fill-blue-400" />
+                  Watch Video Slide
+                </button>
+              )}
             </div>
           </div>
+        </div>
 
-          {/* Right Column: Interactive Image & Video Slider (5.5 Cols) */}
-          <div 
-            className="lg:col-span-5"
-            onMouseEnter={() => setAutoPlay(false)}
-            onMouseLeave={() => setAutoPlay(true)}
-          >
-            <div className="bg-white rounded-3xl border border-slate-200 shadow-xl overflow-hidden p-3 sm:p-4 relative">
-              {/* Top Slider Navigation Header */}
-              <div className="flex items-center justify-between pb-3 px-1 border-b border-slate-100 mb-3">
-                <div className="flex items-center gap-2">
-                  <span className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md flex items-center gap-1 ${
-                    active.type === 'video'
-                      ? 'bg-red-50 text-red-600 border border-red-200'
-                      : 'bg-blue-50 text-blue-700 border border-blue-200'
-                  }`}>
-                    {active.type === 'video' ? (
-                      <Video className="w-3 h-3 text-red-500" />
-                    ) : (
-                      <ImageIcon className="w-3 h-3 text-blue-600" />
-                    )}
-                    {active.type === 'video' ? 'Slide 2: Live Video' : `Slide ${currentSlide + 1}: Certified Photo`}
-                  </span>
-                  <span className="text-xs font-bold text-slate-800 hidden sm:inline">
-                    {active.category}
-                  </span>
-                </div>
-
-                {/* Left/Right Controls */}
-                <div className="flex items-center gap-1.5">
-                  <button
-                    type="button"
-                    onClick={prevSlide}
-                    className="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition"
-                    aria-label="Previous Slide"
-                  >
-                    <ChevronLeft className="w-4 h-4" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={nextSlide}
-                    className="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition"
-                    aria-label="Next Slide"
-                  >
-                    <ChevronRight className="w-4 h-4" />
-                  </button>
-                </div>
-              </div>
-
-              {/* Slider Viewport Frame */}
-              <div className="relative rounded-2xl overflow-hidden bg-slate-950 aspect-4/3 group">
-                {active.type === 'image' ? (
-                  <>
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={active.mediaSrc}
-                      alt={active.title}
-                      className="w-full h-full object-cover group-hover:scale-105 transition duration-700"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent"></div>
-
-                    {/* Floating Live Badge */}
-                    <div className="absolute top-3 left-3">
-                      <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-white bg-slate-900/80 backdrop-blur-md px-3 py-1 rounded-full border border-white/20 shadow-md">
-                        <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                        {active.badge}
-                      </span>
-                    </div>
-
-                    {/* Image Caption Overlay */}
-                    <div className="absolute bottom-3 left-3 right-3 text-white">
-                      <h3 className="text-sm sm:text-base font-bold leading-tight drop-shadow-md">
-                        {active.title}
-                      </h3>
-                      <p className="text-[11px] text-slate-200 mt-1 line-clamp-1 drop-shadow-xs">
-                        {active.subtitle}
-                      </p>
-                      <div className="mt-2 flex items-center justify-between text-[10px] text-emerald-300 font-semibold border-t border-white/20 pt-1.5">
-                        <span className="flex items-center gap-1">
-                          <ShieldCheck className="w-3.5 h-3.5" />
-                          {active.stat}
-                        </span>
-                        <button
-                          type="button"
-                          onClick={() => goToSlide(1)}
-                          className="underline hover:text-white flex items-center gap-1 text-[11px]"
-                        >
-                          Next: Watch Video Slide <ArrowRight className="w-3 h-3" />
-                        </button>
-                      </div>
-                    </div>
-                  </>
-                ) : (
-                  /* Slide 2: Video Player Slide */
-                  <div className="w-full h-full relative bg-black flex items-center justify-center">
-                    <iframe
-                      className="w-full h-full"
-                      src={active.mediaSrc}
-                      title="Apar System Service Lab Video Tour"
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                      allowFullScreen
-                    ></iframe>
-
-                    {/* Floating Video Badge */}
-                    <div className="absolute top-3 left-3 pointer-events-none">
-                      <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-white bg-red-600/90 backdrop-blur-md px-3 py-1 rounded-full shadow-md">
-                        <span className="w-2 h-2 rounded-full bg-white animate-ping"></span>
-                        {active.badge}
-                      </span>
-                    </div>
-                  </div>
-                )}
-              </div>
-
-              {/* Slider Dots Indicator */}
-              <div className="flex items-center justify-center gap-2 mt-3 pt-1">
-                {SLIDES.map((slide, idx) => (
-                  <button
-                    key={slide.id}
-                    type="button"
-                    onClick={() => goToSlide(idx)}
-                    className={`h-2 rounded-full transition-all duration-300 ${
-                      currentSlide === idx
-                        ? 'w-7 bg-blue-600'
-                        : 'w-2 bg-slate-300 hover:bg-slate-400'
-                    }`}
-                    aria-label={`Go to slide ${idx + 1}`}
-                  />
-                ))}
-              </div>
-
-              {/* Quick Action Footer under Slider */}
-              <div className="mt-3 p-3 bg-slate-50 rounded-2xl border border-slate-100 flex items-center justify-between gap-2">
-                <div>
-                  <span className="text-[10px] font-bold text-blue-700 uppercase tracking-wider block">
-                    Certified Technical Workstation
-                  </span>
-                  <p className="text-xs font-semibold text-slate-800">
-                    Walk in for free 15-min bench diagnosis or request doorstep pickup.
-                  </p>
-                </div>
-
-                <Link
-                  href="/book-repair"
-                  className="inline-flex items-center gap-1 text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 px-3.5 py-2 rounded-xl shadow-xs transition shrink-0"
+        {/* Bottom Bar: Tab Switcher & Trust Metrics */}
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pt-4">
+          <div className="flex flex-col md:flex-row items-center justify-between gap-4 border-t border-white/15 pt-4">
+            {/* Slide Category Buttons (100% width clickable tabs) */}
+            <div className="flex items-center gap-2 overflow-x-auto w-full md:w-auto scrollbar-none pb-1">
+              {BANNER_SLIDES.map((s, index) => (
+                <button
+                  key={s.id}
+                  onClick={() => goToSlide(index)}
+                  className={`text-xs font-bold px-4 py-2 rounded-xl transition flex items-center gap-2 whitespace-nowrap ${
+                    index === currentSlide
+                      ? 'bg-blue-600 text-white shadow-md'
+                      : 'bg-white/10 text-slate-300 hover:bg-white/20 hover:text-white backdrop-blur-xs'
+                  }`}
                 >
-                  Book Service <ArrowRight className="w-3 h-3" />
-                </Link>
+                  {s.type === 'video' ? (
+                    <Video className="w-3.5 h-3.5 text-red-400" />
+                  ) : (
+                    <ImageIcon className="w-3.5 h-3.5 text-blue-300" />
+                  )}
+                  {s.tabLabel}
+                </button>
+              ))}
+            </div>
+
+            {/* Trust Metrics Strip */}
+            <div className="flex items-center gap-5 text-xs text-slate-300">
+              <div className="flex items-center gap-1.5">
+                <div className="flex text-amber-400">
+                  {[...Array(5)].map((_, i) => (
+                    <Star key={i} className="w-3.5 h-3.5 fill-amber-400" />
+                  ))}
+                </div>
+                <span className="font-bold text-white">4.9/5.0</span>
+                <span className="text-slate-400 hidden sm:inline">(1,240+ Reviews)</span>
               </div>
+              <span className="text-white/20 hidden sm:inline">|</span>
+              <span className="flex items-center gap-1 text-slate-300">
+                <ShieldCheck className="w-3.5 h-3.5 text-blue-400" /> 12,000+ Repaired
+              </span>
+              <span className="text-white/20 hidden sm:inline">|</span>
+              <span className="flex items-center gap-1 text-slate-300">
+                <Truck className="w-3.5 h-3.5 text-blue-400" /> Same-Day Dispatch
+              </span>
             </div>
           </div>
         </div>
       </div>
+
+      {/* ================= FULL-WIDTH SLIDER ARROWS ================= */}
+      <button
+        onClick={prevSlide}
+        className="absolute left-3 top-1/2 -translate-y-1/2 z-30 p-3 rounded-full bg-slate-900/60 hover:bg-blue-600 text-white border border-white/20 backdrop-blur-md transition shadow-2xl group"
+        aria-label="Previous Slide"
+      >
+        <ChevronLeft className="w-6 h-6 group-hover:-translate-x-0.5 transition" />
+      </button>
+
+      <button
+        onClick={nextSlide}
+        className="absolute right-3 top-1/2 -translate-y-1/2 z-30 p-3 rounded-full bg-slate-900/60 hover:bg-blue-600 text-white border border-white/20 backdrop-blur-md transition shadow-2xl group"
+        aria-label="Next Slide"
+      >
+        <ChevronRight className="w-6 h-6 group-hover:translate-x-0.5 transition" />
+      </button>
+
+      {/* ================= SLIDER PROGRESS DOTS ================= */}
+      <div className="absolute bottom-3 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2">
+        {BANNER_SLIDES.map((_, idx) => (
+          <button
+            key={idx}
+            onClick={() => goToSlide(idx)}
+            className={`h-2 rounded-full transition-all duration-300 ${
+              currentSlide === idx ? 'w-8 bg-blue-500' : 'w-2 bg-white/40 hover:bg-white/70'
+            }`}
+            aria-label={`Slide ${idx + 1}`}
+          />
+        ))}
+      </div>
+
+      {/* ================= VIDEO MODAL POPUP ================= */}
+      {videoModalOpen && (
+        <div className="fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4">
+          <div className="bg-slate-900 border border-slate-700 rounded-3xl overflow-hidden max-w-4xl w-full shadow-2xl relative">
+            <div className="flex items-center justify-between p-4 px-6 border-b border-slate-800 bg-slate-950">
+              <div className="flex items-center gap-2">
+                <span className="w-3 h-3 rounded-full bg-red-500 animate-pulse"></span>
+                <h3 className="text-sm font-bold text-white">
+                  Inside Apar System BGA Chip-Level Lab & Assembly Station
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setVideoModalOpen(false)}
+                className="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-slate-800 transition"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <div className="relative aspect-video bg-black">
+              <iframe
+                className="w-full h-full"
+                src="https://www.youtube-nocookie.com/embed/fD3_P_qVb4I?autoplay=1&rel=0&modestbranding=1"
+                title="Apar System Laptop and Desktop Repair Service"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+              ></iframe>
+            </div>
+
+            <div className="p-4 px-6 bg-slate-950 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
+              <div className="flex items-center gap-2">
+                <ShieldCheck className="w-4 h-4 text-emerald-400" />
+                <span>Zero diagnostic fees if unrepairable • 90-Day Written Warranty</span>
+              </div>
+              <Link
+                href="/book-repair"
+                onClick={() => setVideoModalOpen(false)}
+                className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl transition"
+              >
+                Book Your Device Now
+              </Link>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }
