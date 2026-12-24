@@ -1,6 +1,6 @@
 import fs from 'fs';
 import path from 'path';
-import { RepairTicket, Product, PCPart, AMCInquiry, ServiceInquiry } from './types';
+import { RepairTicket, Product, PCPart, AMCInquiry, ServiceInquiry, PCBuildInquiry } from './types';
 
 interface DatabaseSchema {
   tickets: RepairTicket[];
@@ -8,6 +8,7 @@ interface DatabaseSchema {
   pcParts: PCPart[];
   amcInquiries: AMCInquiry[];
   serviceInquiries?: ServiceInquiry[];
+  pcBuilds?: PCBuildInquiry[];
 }
 
 const DATA_DIR = path.join(process.cwd(), 'data');
@@ -461,7 +462,37 @@ const INITIAL_TICKETS: RepairTicket[] = [
 ];
 
 const INITIAL_PARTS: PCPart[] = [
-  // Processors
+  // Processors (Basic Home/Office -> Enterprise)
+  {
+    id: 'cpu-basic-i3',
+    type: 'cpu',
+    brand: 'Intel',
+    name: 'Intel Core i3-12100 (4 Cores, 8 Threads, up to 4.3 GHz)',
+    price: 9800,
+    wattage: 60,
+    socket: 'LGA1700',
+    specDetails: 'Includes Intel UHD 730 Graphics & Stock Cooler — Ideal for Home, Tally & Office'
+  },
+  {
+    id: 'cpu-basic-r5',
+    type: 'cpu',
+    brand: 'AMD',
+    name: 'AMD Ryzen 5 5600G (6 Cores, 12 Threads, Radeon Graphics)',
+    price: 12200,
+    wattage: 65,
+    socket: 'AM4',
+    specDetails: 'Built-in Radeon Vega 7 Graphics & Wraith Cooler — Great for Office & Light Editing'
+  },
+  {
+    id: 'cpu-basic-i5',
+    type: 'cpu',
+    brand: 'Intel',
+    name: 'Intel Core i5-12400 (6 Cores, 12 Threads, up to 4.4 GHz)',
+    price: 14500,
+    wattage: 65,
+    socket: 'LGA1700',
+    specDetails: 'Includes Intel UHD 730 Graphics & Stock Cooler — Fast Multitasking & Coding'
+  },
   {
     id: 'cpu-1',
     type: 'cpu',
@@ -505,6 +536,30 @@ const INITIAL_PARTS: PCPart[] = [
 
   // Motherboards
   {
+    id: 'mb-basic-h610',
+    type: 'motherboard',
+    brand: 'ASUS',
+    name: 'ASUS PRIME H610M-E D4 DDR4 Motherboard',
+    price: 7200,
+    wattage: 30,
+    socket: 'LGA1700',
+    memoryType: 'DDR4',
+    formFactor: 'Micro-ATX',
+    specDetails: 'LGA1700, 2x DDR4 slots, 2x M.2 NVMe, Gigabit LAN, HDMI + VGA + DP'
+  },
+  {
+    id: 'mb-basic-b550',
+    type: 'motherboard',
+    brand: 'MSI',
+    name: 'MSI B550M PRO-VDH WiFi DDR4 Motherboard',
+    price: 9800,
+    wattage: 35,
+    socket: 'AM4',
+    memoryType: 'DDR4',
+    formFactor: 'Micro-ATX',
+    specDetails: 'Socket AM4, 4x DDR4 slots, Dual M.2, Built-in Wi-Fi & Bluetooth'
+  },
+  {
     id: 'mb-1',
     type: 'motherboard',
     brand: 'MSI',
@@ -512,6 +567,7 @@ const INITIAL_PARTS: PCPart[] = [
     price: 15400,
     wattage: 35,
     socket: 'LGA1700',
+    memoryType: 'DDR5',
     formFactor: 'Micro-ATX',
     specDetails: 'LGA1700, 4x DDR5 up to 6800+ MHz, 2x M.2 Gen4 slots, 2.5G LAN + Wi-Fi 6E'
   },
@@ -523,6 +579,7 @@ const INITIAL_PARTS: PCPart[] = [
     price: 46500,
     wattage: 50,
     socket: 'LGA1700',
+    memoryType: 'DDR5',
     formFactor: 'ATX',
     specDetails: 'LGA1700, 18+1+2 Power Stages, PCIe 5.0 M.2 slot, Wi-Fi 7, SupremeFX Audio'
   },
@@ -534,11 +591,52 @@ const INITIAL_PARTS: PCPart[] = [
     price: 21500,
     wattage: 40,
     socket: 'AM5',
+    memoryType: 'DDR5',
     formFactor: 'ATX',
     specDetails: 'Socket AM5 for Ryzen 7000/8000, 12+2+2 Twin Digital VRM, PCIe 5.0 M.2'
   },
 
-  // RAM
+  // RAM (Starting from 8GB!)
+  {
+    id: 'ram-basic-8d4',
+    type: 'ram',
+    brand: 'Crucial',
+    name: 'Crucial 8GB (1x8GB) DDR4 3200MHz UDIMM',
+    price: 1950,
+    wattage: 5,
+    memoryType: 'DDR4',
+    specDetails: 'Entry-level DDR4 memory — Reliable speed for daily office, Tally & web apps'
+  },
+  {
+    id: 'ram-basic-16d4',
+    type: 'ram',
+    brand: 'Corsair',
+    name: 'Corsair Vengeance LPX 16GB (2x8GB) DDR4 3200MHz',
+    price: 3600,
+    wattage: 10,
+    memoryType: 'DDR4',
+    specDetails: 'Dual-channel DDR4 kit for smooth multitasking, coding & accounting'
+  },
+  {
+    id: 'ram-basic-8d5',
+    type: 'ram',
+    brand: 'Crucial',
+    name: 'Crucial 8GB (1x8GB) DDR5 4800MHz UDIMM',
+    price: 2600,
+    wattage: 5,
+    memoryType: 'DDR5',
+    specDetails: 'Entry DDR5 stick for modern LGA1700 / AM5 DDR5 motherboards'
+  },
+  {
+    id: 'ram-basic-16d5',
+    type: 'ram',
+    brand: 'Corsair',
+    name: 'Corsair Vengeance 16GB (1x16GB) DDR5 5200MHz',
+    price: 4900,
+    wattage: 10,
+    memoryType: 'DDR5',
+    specDetails: 'Next-gen DDR5 memory, expandable later with a second 16GB module'
+  },
   {
     id: 'ram-1',
     type: 'ram',
@@ -546,6 +644,7 @@ const INITIAL_PARTS: PCPart[] = [
     name: 'Corsair Vengeance 32GB (2x16GB) DDR5 6000MHz CL36',
     price: 9800,
     wattage: 15,
+    memoryType: 'DDR5',
     specDetails: 'Intel XMP 3.0 & AMD EXPO certified, solid aluminum heatspreader'
   },
   {
@@ -555,10 +654,38 @@ const INITIAL_PARTS: PCPart[] = [
     name: 'G.Skill Ripjaws S5 64GB (2x32GB) DDR5 6000MHz CL32',
     price: 19400,
     wattage: 20,
+    memoryType: 'DDR5',
     specDetails: 'Ultra-low profile design, premium ICs for heavy workstation & 4K editing'
   },
 
-  // GPU
+  // GPU (Integrated -> 4K)
+  {
+    id: 'gpu-basic-igpu',
+    type: 'gpu',
+    brand: 'Onboard',
+    name: 'Integrated CPU Graphics (No Separate GPU Card Required)',
+    price: 0,
+    wattage: 0,
+    specDetails: 'Uses built-in Intel UHD / AMD Radeon GPU — Ideal for Office, Billing & Browsing'
+  },
+  {
+    id: 'gpu-basic-gt730',
+    type: 'gpu',
+    brand: 'ASUS',
+    name: 'NVIDIA GeForce GT 730 4GB DDR3 (Basic Multi-Monitor)',
+    price: 4500,
+    wattage: 38,
+    specDetails: 'Silent low-power card for driving multiple displays & basic CAD viewports'
+  },
+  {
+    id: 'gpu-entry-3050',
+    type: 'gpu',
+    brand: 'ZOTAC',
+    name: 'ZOTAC Gaming GeForce RTX 3050 6GB GDDR6',
+    price: 16900,
+    wattage: 70,
+    specDetails: 'Entry RTX graphics for 1080p gaming, video editing & Photoshop acceleration'
+  },
   {
     id: 'gpu-1',
     type: 'gpu',
@@ -587,7 +714,25 @@ const INITIAL_PARTS: PCPart[] = [
     specDetails: 'TRI FROZR 3 Thermal design, TORX Fan 5.0, high-end 4K gaming & AI inference'
   },
 
-  // Storage
+  // Storage (250GB -> 2TB)
+  {
+    id: 'storage-basic-256',
+    type: 'storage',
+    brand: 'Crucial',
+    name: 'Crucial P3 250GB PCIe 3.0 M.2 NVMe SSD (Basic OS Drive)',
+    price: 2200,
+    wattage: 4,
+    specDetails: 'Fast boot & Windows responsiveness, ideal for office & school PCs'
+  },
+  {
+    id: 'storage-basic-500',
+    type: 'storage',
+    brand: 'WD',
+    name: 'WD Blue SN580 500GB PCIe 4.0 M.2 NVMe SSD',
+    price: 3600,
+    wattage: 4,
+    specDetails: 'Up to 4,000 MB/s Read, reliable storage for daily work & apps'
+  },
   {
     id: 'storage-1',
     type: 'storage',
@@ -607,7 +752,25 @@ const INITIAL_PARTS: PCPart[] = [
     specDetails: 'Up to 7,450 MB/s Read, 6,900 MB/s Write, 2GB LPDDR4 DRAM Cache, PS5 compatible'
   },
 
-  // Power Supplies
+  // Power Supplies (450W -> 850W)
+  {
+    id: 'psu-basic-450',
+    type: 'psu',
+    brand: 'Corsair',
+    name: 'Corsair CV450 450W 80 PLUS Bronze Power Supply',
+    price: 2900,
+    wattage: 450,
+    specDetails: '80 PLUS Bronze certified, ideal for Basic & Office desktops'
+  },
+  {
+    id: 'psu-basic-550',
+    type: 'psu',
+    brand: 'Cooler Master',
+    name: 'Cooler Master MWE 550W 80 PLUS Bronze V2',
+    price: 4100,
+    wattage: 550,
+    specDetails: 'DC-to-DC circuit design, quiet 120mm HDB fan, great for entry GPUs'
+  },
   {
     id: 'psu-1',
     type: 'psu',
@@ -628,6 +791,26 @@ const INITIAL_PARTS: PCPart[] = [
   },
 
   // Cabinets
+  {
+    id: 'case-basic-office',
+    type: 'case',
+    brand: 'Apar Build',
+    name: 'Apar ValueDesk Compact Micro-ATX Office Cabinet',
+    price: 1850,
+    wattage: 5,
+    formFactor: 'Micro-ATX',
+    specDetails: 'Clean matte-black professional office chassis with front USB 3.0 & audio'
+  },
+  {
+    id: 'case-entry-mesh',
+    type: 'case',
+    brand: 'Ant Esports',
+    name: 'Ant Esports ICE-110 Mid-Tower Mesh (3x Fans)',
+    price: 3100,
+    wattage: 8,
+    formFactor: 'ATX',
+    specDetails: 'Budget airflow mid-tower supporting ATX/mATX boards & acrylic side view'
+  },
   {
     id: 'case-1',
     type: 'case',
@@ -650,6 +833,24 @@ const INITIAL_PARTS: PCPart[] = [
   },
 
   // Cooling
+  {
+    id: 'cooler-basic-stock',
+    type: 'cooler',
+    brand: 'Intel / AMD',
+    name: 'Included Original Box Cooler (Stock Cooling)',
+    price: 0,
+    wattage: 5,
+    specDetails: 'Factory-included air cooler bundled with i3-12100, i5-12400 & Ryzen 5600G'
+  },
+  {
+    id: 'cooler-entry-ag400',
+    type: 'cooler',
+    brand: 'DeepCool',
+    name: 'DeepCool AG400 120mm Single-Tower Air Cooler',
+    price: 1850,
+    wattage: 8,
+    specDetails: 'Quiet 4-heatpipe upgrade over stock cooler for lower temps under load'
+  },
   {
     id: 'cooler-1',
     type: 'cooler',
@@ -697,7 +898,8 @@ function ensureDatabase(): DatabaseSchema {
     products: INITIAL_PRODUCTS,
     pcParts: INITIAL_PARTS,
     amcInquiries: INITIAL_AMC,
-    serviceInquiries: []
+    serviceInquiries: [],
+    pcBuilds: []
   };
 
   try {
@@ -720,6 +922,13 @@ function ensureDatabase(): DatabaseSchema {
     if (!parsed.serviceInquiries) {
       parsed.serviceInquiries = [];
     }
+    if (!parsed.pcBuilds) {
+      parsed.pcBuilds = [];
+    }
+    // Keep pcParts ordered basic-to-pro while preserving any custom parts added manually
+    const knownIds = new Set(INITIAL_PARTS.map(p => p.id));
+    const extraParts = (parsed.pcParts || []).filter(p => !knownIds.has(p.id));
+    parsed.pcParts = [...INITIAL_PARTS, ...extraParts];
     memoryDb = parsed;
     return parsed;
   } catch {
@@ -908,5 +1117,27 @@ export const db = {
   getServiceInquiries: (): ServiceInquiry[] => {
     const current = ensureDatabase();
     return current.serviceInquiries || [];
+  },
+
+  // Custom PC Build Inquiries
+  createPCBuildInquiry: (data: Omit<PCBuildInquiry, 'id' | 'createdAt' | 'status'>): PCBuildInquiry => {
+    const current = ensureDatabase();
+    if (!current.pcBuilds) {
+      current.pcBuilds = [];
+    }
+    const newBuild: PCBuildInquiry = {
+      ...data,
+      id: `BUILD-${Date.now().toString().slice(-6)}`,
+      createdAt: new Date().toISOString(),
+      status: 'NEW'
+    };
+    current.pcBuilds.unshift(newBuild);
+    saveDatabase(current);
+    return newBuild;
+  },
+
+  getPCBuildInquiries: (): PCBuildInquiry[] => {
+    const current = ensureDatabase();
+    return current.pcBuilds || [];
   }
 };

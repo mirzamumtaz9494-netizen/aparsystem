@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { Wrench, ArrowRight, ShieldCheck, Clock, CheckCircle2, Laptop } from 'lucide-react';
+import { Wrench, ArrowRight, ShieldCheck, Clock, CheckCircle2 } from 'lucide-react';
 
 interface ServiceDetailMap {
   [key: string]: { 
@@ -86,20 +86,20 @@ export default function ServiceEstimatorWidget() {
   };
 
   return (
-    <div className="bg-white rounded-3xl shadow-xl border border-slate-200/90 p-6 sm:p-7 relative overflow-hidden">
+    <div className="bg-white rounded-3xl shadow-xl border border-[#ead8cf] p-6 sm:p-7 relative overflow-hidden">
       {/* Top Header */}
-      <div className="flex items-center gap-3 mb-5 pb-4 border-b border-slate-100">
-        <div className="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center font-bold shadow-md shadow-blue-500/20">
+      <div className="flex items-center gap-3 mb-5 pb-4 border-b border-stone-100">
+        <div className="w-10 h-10 rounded-xl bg-[#b94a2f] text-white flex items-center justify-center font-bold shadow-md shadow-[#b94a2f]/25">
           <Wrench className="w-5 h-5" />
         </div>
         <div>
           <div className="flex items-center gap-2">
-            <h3 className="text-base font-black text-slate-900 tracking-tight">Quick Service Booking</h3>
+            <h3 className="text-base font-black text-stone-900 tracking-tight">Quick Service Booking</h3>
             <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
               Free 15-Min Audit
             </span>
           </div>
-          <p className="text-xs text-slate-500">Select your system & reported issue to schedule certified service</p>
+          <p className="text-xs text-stone-500">Select your system &amp; reported issue to schedule certified service</p>
         </div>
       </div>
 
@@ -107,13 +107,13 @@ export default function ServiceEstimatorWidget() {
         {/* Device & Brand Row */}
         <div className="grid grid-cols-2 gap-3">
           <div>
-            <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
+            <label className="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1">
               System Type
             </label>
             <select
               value={deviceType}
               onChange={(e) => setDeviceType(e.target.value)}
-              className="w-full text-xs sm:text-sm font-semibold bg-slate-50 border border-slate-200 text-slate-800 rounded-xl px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:bg-white transition"
+              className="w-full text-xs sm:text-sm font-semibold bg-[#fdf6f2] border border-[#ead8cf] text-stone-800 rounded-xl px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-[#b94a2f] focus:bg-white transition"
             >
               <option value="Laptop">Windows Laptop</option>
               <option value="MacBook">Apple MacBook / Pro</option>
@@ -124,13 +124,13 @@ export default function ServiceEstimatorWidget() {
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
+            <label className="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1">
               Brand
             </label>
             <select
               value={brand}
               onChange={(e) => setBrand(e.target.value)}
-              className="w-full text-xs sm:text-sm font-semibold bg-slate-50 border border-slate-200 text-slate-800 rounded-lg px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:bg-white transition"
+              className="w-full text-xs sm:text-sm font-semibold bg-[#fdf6f2] border border-[#ead8cf] text-stone-800 rounded-lg px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-[#b94a2f] focus:bg-white transition"
             >
               <option value="Dell">Dell</option>
               <option value="HP">HP</option>
@@ -138,7 +138,7 @@ export default function ServiceEstimatorWidget() {
               <option value="Apple">Apple</option>
               <option value="ASUS">ASUS (ROG / ZenBook)</option>
               <option value="Acer">Acer</option>
-              <option value="MSI">MSI</option>
+              <option value="Toshiba">Toshiba</option>
               <option value="Custom">Custom Assembled</option>
             </select>
           </div>
@@ -146,69 +146,69 @@ export default function ServiceEstimatorWidget() {
 
         {/* Issue / Service Dropdown */}
         <div>
-          <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
+          <label className="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1">
             Service Required / Issue
           </label>
           <select
             value={issue}
             onChange={(e) => setIssue(e.target.value)}
-            className="w-full text-xs sm:text-sm font-semibold bg-slate-50 border border-slate-200 text-slate-800 rounded-xl px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:bg-white transition"
+            className="w-full text-xs sm:text-sm font-semibold bg-[#fdf6f2] border border-[#ead8cf] text-stone-800 rounded-xl px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-[#b94a2f] focus:bg-white transition"
           >
             <option value="screen">Broken / Flickering Screen / Lines on Display</option>
             <option value="chip-level">No Power / Dead Motherboard / Charging Light Off</option>
             <option value="battery">Battery Not Charging / Drains Fast / DC Jack</option>
             <option value="liquid">Liquid / Coffee / Water Spill Cleanup</option>
-            <option value="ssd-upgrade">Slow Performance / SSD & RAM Speed Upgrade</option>
+            <option value="ssd-upgrade">Slow Performance / SSD &amp; RAM Speed Upgrade</option>
             <option value="hinge">Broken Hinge / Loose Body Cover / Panel Crack</option>
             <option value="overheating">Overheating / Fan Noise / Sudden Thermal Shutdown</option>
           </select>
         </div>
 
         {/* Service Scope Card (NO COSTS - Pure Service Details) */}
-        <div className="bg-blue-50/70 rounded-2xl p-4 border border-blue-100 space-y-2.5">
+        <div className="bg-[#fdf0eb] rounded-2xl p-4 border border-[#f0cfc3] space-y-2.5">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-bold text-blue-700 uppercase tracking-wider">
-              Service Scope & Details
+            <span className="text-[11px] font-bold text-[#9e3b23] uppercase tracking-wider">
+              Service Scope &amp; Details
             </span>
-            <div className="flex items-center gap-1 text-[11px] font-bold text-slate-700 bg-white px-2 py-0.5 rounded-md border border-blue-200/60 shadow-2xs">
-              <Clock className="w-3.5 h-3.5 text-blue-600" />
+            <div className="flex items-center gap-1 text-[11px] font-bold text-stone-700 bg-white px-2 py-0.5 rounded-md border border-[#f0cfc3] shadow-2xs">
+              <Clock className="w-3.5 h-3.5 text-[#b94a2f]" />
               <span>Turnaround: {currentService.time}</span>
             </div>
           </div>
 
-          <h4 className="text-xs sm:text-sm font-bold text-slate-900 leading-snug">
+          <h4 className="text-xs sm:text-sm font-bold text-stone-900 leading-snug">
             {currentService.serviceName}
           </h4>
 
-          <p className="text-xs text-slate-600 leading-relaxed">
+          <p className="text-xs text-stone-600 leading-relaxed">
             {currentService.scope}
           </p>
 
-          <div className="pt-2 border-t border-blue-100 flex flex-wrap items-center justify-between gap-2 text-[11px] font-medium text-slate-700">
+          <div className="pt-2 border-t border-[#f0cfc3] flex flex-wrap items-center justify-between gap-2 text-[11px] font-medium text-stone-700">
             <span className="flex items-center gap-1.5 text-emerald-700 font-bold">
               <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
               {currentService.warranty}
             </span>
-            <span className="text-slate-500">
+            <span className="text-stone-500">
               {currentService.partsUsed}
             </span>
           </div>
         </div>
 
         {/* Guarantees */}
-        <div className="flex items-center justify-between text-[11px] text-slate-600 px-1">
+        <div className="flex items-center justify-between text-[11px] text-stone-600 px-1">
           <span className="flex items-center gap-1">
-            <ShieldCheck className="w-3.5 h-3.5 text-blue-600 shrink-0" />
+            <ShieldCheck className="w-3.5 h-3.5 text-[#b94a2f] shrink-0" />
             No-Fix, No-Fee Guarantee
           </span>
-          <span className="text-slate-400">•</span>
+          <span className="text-stone-400">•</span>
           <span>Walk-in or Doorstep Pickup</span>
         </div>
 
         {/* Submit CTA */}
         <button
           type="submit"
-          className="w-full flex items-center justify-center gap-2 py-3.5 px-4 bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-bold text-xs sm:text-sm rounded-xl shadow-lg shadow-blue-500/25 transition"
+          className="w-full flex items-center justify-center gap-2 py-3.5 px-4 bg-[#b94a2f] hover:bg-[#9e3b23] active:bg-[#832f1b] text-white font-bold text-xs sm:text-sm rounded-xl shadow-lg shadow-[#b94a2f]/25 transition"
         >
           Book This Service / Free Diagnostics
           <ArrowRight className="w-4 h-4" />

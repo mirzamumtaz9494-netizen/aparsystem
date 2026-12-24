@@ -26,7 +26,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className="h-full antialiased scroll-smooth" suppressHydrationWarning>
-      <body className="min-h-full flex flex-col bg-white text-slate-900 font-sans" suppressHydrationWarning>
+      <body className="min-h-full flex flex-col bg-[#fdf6f2] text-stone-900 font-sans" suppressHydrationWarning>
         <TrustHeader />
         <Navbar />
         <main className="flex-1">

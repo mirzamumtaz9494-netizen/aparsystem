@@ -1,6 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
-import { Phone, MessageCircle, ArrowRight, ShieldCheck, Laptop, CheckCircle2, Clock, Wrench } from 'lucide-react';
+import { Phone, MessageCircle, ArrowRight, CheckCircle2 } from 'lucide-react';
 import HomeHero from '@/components/HomeHero';
 import TrustBadges from '@/components/TrustBadges';
 import ServiceEstimatorWidget from '@/components/ServiceEstimatorWidget';
@@ -19,22 +19,22 @@ export default function HomePage() {
       <HomeHero />
 
       {/* 2. Interactive Service Intake & Diagnostic Scheduling (No Cost Mentioned) */}
-      <section className="py-14 bg-white border-b border-slate-200">
+      <section className="py-14 bg-[#fdf6f2] border-b border-[#ead8cf]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             {/* Left Info Column */}
             <div className="lg:col-span-5 space-y-4">
-              <span className="text-xs font-bold text-blue-600 uppercase tracking-widest bg-blue-50 px-3 py-1 rounded-full border border-blue-200">
+              <span className="text-xs font-bold text-[#9e3b23] uppercase tracking-widest bg-[#fdf0eb] px-3 py-1 rounded-full border border-[#f0cfc3]">
                 Frictionless Service Intake
               </span>
-              <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
-                Select Your Device & Issue for Free 15-Minute Diagnosis
+              <h2 className="text-2xl sm:text-3xl font-black text-stone-900 tracking-tight">
+                Select Your Device &amp; Issue for Free 15-Minute Diagnosis
               </h2>
-              <p className="text-sm text-slate-600 leading-relaxed">
+              <p className="text-sm text-stone-600 leading-relaxed">
                 Choose your brand and reported hardware fault to view technical service scope, turnaround times, and reserve a bench slot or doorstep pickup.
               </p>
 
-              <div className="space-y-2.5 pt-2 text-xs font-semibold text-slate-700">
+              <div className="space-y-2.5 pt-2 text-xs font-semibold text-stone-700">
                 <div className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
                   <span>Free 15-Minute Bench Diagnosis (No-Fix, No-Fee)</span>
@@ -49,7 +49,7 @@ export default function HomePage() {
                 </div>
                 <div className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                  <span>Prompt Technical Consultation & Call Support</span>
+                  <span>Prompt Technical Consultation &amp; Call Support</span>
                 </div>
               </div>
             </div>
@@ -72,24 +72,24 @@ export default function HomePage() {
       <FeaturedProducts products={products} />
 
       {/* 6. Custom PC Configurator Showcase Banner */}
-      <section className="py-14 bg-gradient-to-r from-blue-700 via-blue-600 to-indigo-700 text-white relative overflow-hidden">
+      <section className="py-14 bg-gradient-to-r from-[#9e3b23] via-[#b94a2f] to-[#7f2d19] text-white relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 flex flex-col md:flex-row items-center justify-between gap-8">
           <div className="max-w-2xl space-y-3">
-            <span className="text-xs font-bold uppercase tracking-widest bg-white/20 text-white px-3 py-1 rounded-full backdrop-blur-xs">
+            <span className="text-xs font-bold uppercase tracking-widest bg-amber-400/20 text-amber-200 border border-amber-300/30 px-3 py-1 rounded-full backdrop-blur-xs">
               Apar Custom Rig Configurator
             </span>
             <h2 className="text-2xl sm:text-3xl font-black tracking-tight">
-              Build Your Dream Gaming PC or 4K AI Workstation
+              Build a Basic 8GB Office Desktop or 4K AI Workstation
             </h2>
-            <p className="text-sm text-blue-100 leading-relaxed">
-              Real-time component compatibility engine, live wattage power calculation, laser cable routing, and 24-hour burn-in stress testing.
+            <p className="text-sm text-orange-100 leading-relaxed">
+              Real-time component compatibility engine, live wattage power calculation, clean cable routing, and 24-hour burn-in stress testing.
             </p>
           </div>
 
           <div className="flex items-center gap-3 shrink-0">
             <Link
               href="/pc-builder"
-              className="px-6 py-3.5 bg-white text-blue-700 hover:bg-blue-50 active:bg-blue-100 text-xs sm:text-sm font-bold rounded-xl shadow-lg transition flex items-center gap-2"
+              className="px-6 py-3.5 bg-white text-[#9e3b23] hover:bg-[#fdf0eb] active:bg-[#f7ebe4] text-xs sm:text-sm font-bold rounded-xl shadow-lg transition flex items-center gap-2"
             >
               Launch Custom PC Builder
               <ArrowRight className="w-4 h-4" />
@@ -105,31 +105,31 @@ export default function HomePage() {
       <Testimonials />
 
       {/* 9. Emergency Helpdesk & Booking Banner */}
-      <section className="py-12 bg-white border-b border-slate-200">
+      <section className="py-12 bg-[#fdf6f2] border-b border-[#ead8cf]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-slate-50 border border-slate-200 rounded-3xl p-8 sm:p-10 flex flex-col lg:flex-row items-center justify-between gap-6 shadow-xs">
+          <div className="bg-white border border-[#ead8cf] rounded-3xl p-8 sm:p-10 flex flex-col lg:flex-row items-center justify-between gap-6 shadow-xs">
             <div className="space-y-2 text-center lg:text-left">
-              <span className="text-xs font-bold text-blue-600 uppercase tracking-widest bg-blue-100/60 px-3 py-1 rounded-full border border-blue-200">
+              <span className="text-xs font-bold text-[#9e3b23] uppercase tracking-widest bg-[#fdf0eb] px-3 py-1 rounded-full border border-[#f0cfc3]">
                 Direct Technical Assistance
               </span>
-              <h3 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
+              <h3 className="text-xl sm:text-2xl font-black text-stone-900 tracking-tight">
                 Need Fast Doorstep Pickup or On-Site Corporate Assessment?
               </h3>
-              <p className="text-xs sm:text-sm text-slate-600 max-w-xl">
-                Our senior technicians and field engineers are on standby for emergency breakdown service.
+              <p className="text-xs sm:text-sm text-stone-600 max-w-xl">
+                Visit #250, Chenoy Trade Center, Parklane, Secunderabad or call our technicians on standby.
               </p>
             </div>
 
             <div className="flex flex-wrap items-center justify-center gap-3 shrink-0">
               <a
-                href="tel:+919820012345"
-                className="inline-flex items-center gap-2 px-5 py-3 bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs rounded-xl transition"
+                href="tel:+918686755610"
+                className="inline-flex items-center gap-2 px-5 py-3 bg-stone-900 hover:bg-stone-800 text-white font-bold text-xs rounded-xl transition"
               >
-                <Phone className="w-4 h-4 text-blue-400" />
-                Call Helpdesk: +91 98200 12345
+                <Phone className="w-4 h-4 text-orange-400" />
+                Call: +91 86867 55610
               </a>
               <a
-                href="https://wa.me/919820012345?text=Hello%20Apar%20System,%20I%20need%20technical%20support"
+                href="https://wa.me/918686755610?text=Hello%20Apar%20Systems,%20I%20need%20technical%20support"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-5 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl shadow-md transition"

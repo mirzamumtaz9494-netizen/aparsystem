@@ -1,5 +1,5 @@
 import React from 'react';
-import { Star, Quote, CheckCircle, ShieldCheck } from 'lucide-react';
+import { Star, Quote } from 'lucide-react';
 
 export default function Testimonials() {
   const reviews = [
@@ -27,7 +27,7 @@ export default function Testimonials() {
   ];
 
   return (
-    <section className="py-16 bg-white border-b border-slate-200">
+    <section className="py-16 bg-white border-b border-[#ead8cf]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-12">
           <div className="flex items-center justify-center gap-1 text-amber-400 mb-2">
@@ -35,10 +35,10 @@ export default function Testimonials() {
               <Star key={i} className="w-5 h-5 fill-amber-400" />
             ))}
           </div>
-          <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
-            Trusted by 12,000+ Professionals & Businesses
+          <h2 className="text-2xl sm:text-3xl font-black text-stone-900 tracking-tight">
+            Trusted by 12,000+ Professionals &amp; Businesses
           </h2>
-          <p className="text-sm text-slate-600 mt-2">
+          <p className="text-sm text-stone-600 mt-2">
             Rated 4.9 / 5.0 stars across verified Google Reviews and corporate enterprise contracts.
           </p>
         </div>
@@ -47,22 +47,22 @@ export default function Testimonials() {
           {reviews.map((r, idx) => (
             <div
               key={idx}
-              className="p-7 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col justify-between hover:shadow-lg hover:border-blue-300 transition duration-300"
+              className="p-7 rounded-2xl bg-[#fdf6f2] border border-[#ead8cf] flex flex-col justify-between hover:shadow-lg hover:border-[#b94a2f] transition duration-300"
             >
               <div>
-                <Quote className="w-8 h-8 text-blue-200 mb-3" />
-                <p className="text-xs sm:text-sm text-slate-700 leading-relaxed italic">
+                <Quote className="w-8 h-8 text-[#e2b8aa] mb-3" />
+                <p className="text-xs sm:text-sm text-stone-700 leading-relaxed italic">
                   &ldquo;{r.text}&rdquo;
                 </p>
               </div>
 
-              <div className="pt-6 mt-6 border-t border-slate-200">
-                <div className="flex items-center justify-between">
+              <div className="pt-6 mt-6 border-t border-[#ead8cf]">
+                <div className="flex items-center justify-between gap-2">
                   <div>
-                    <h4 className="text-sm font-bold text-slate-900">{r.name}</h4>
-                    <p className="text-xs text-slate-500">{r.role}</p>
+                    <h4 className="text-sm font-bold text-stone-900">{r.name}</h4>
+                    <p className="text-xs text-stone-500">{r.role}</p>
                   </div>
-                  <span className="text-[10px] font-bold text-blue-700 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-sm">
+                  <span className="text-[10px] font-bold text-[#9e3b23] bg-[#fdf0eb] border border-[#f0cfc3] px-2 py-0.5 rounded-sm shrink-0">
                     {r.service}
                   </span>
                 </div>

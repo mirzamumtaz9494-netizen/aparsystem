@@ -108,52 +108,52 @@ function BookRepairContent() {
   if (submitted) {
     return (
       <div className="max-w-2xl mx-auto py-16 px-4">
-        <div className="bg-white rounded-3xl shadow-xl border border-slate-200 p-8 sm:p-10 text-center">
+        <div className="bg-white rounded-3xl shadow-xl border border-[#ead8cf] p-8 sm:p-10 text-center">
           <div className="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-4 shadow-sm">
             <CheckCircle2 className="w-10 h-10" />
           </div>
           <span className="text-xs font-bold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full uppercase tracking-wider border border-emerald-200">
             Request Received
           </span>
-          <h2 className="text-2xl sm:text-3xl font-black text-slate-900 mt-3 tracking-tight">
+          <h2 className="text-2xl sm:text-3xl font-black text-stone-900 mt-3 tracking-tight">
             Request Submitted Successfully!
           </h2>
-          <p className="text-base text-slate-700 font-medium mt-3 max-w-lg mx-auto">
-            Thank you, <span className="font-bold text-slate-900">{customerName}</span>! Our team will contact you soon on <span className="font-bold text-blue-600">{customerPhone}</span> to discuss your repair and schedule your appointment.
+          <p className="text-base text-stone-700 font-medium mt-3 max-w-lg mx-auto">
+            Thank you, <span className="font-bold text-stone-900">{customerName}</span>! Our team will contact you soon on <span className="font-bold text-[#b94a2f]">{customerPhone}</span> to discuss your repair and schedule your appointment.
           </p>
 
-          <div className="my-6 p-5 bg-slate-50 rounded-2xl border border-slate-200 text-left text-xs space-y-2">
-            <div className="flex justify-between border-b border-slate-200 pb-2">
-              <span className="text-slate-500 font-medium">Device:</span>
-              <span className="font-bold text-slate-800">{brand} {deviceType} {model ? `(${model})` : ''}</span>
+          <div className="my-6 p-5 bg-[#fdf6f2] rounded-2xl border border-[#ead8cf] text-left text-xs space-y-2">
+            <div className="flex justify-between border-b border-[#ead8cf] pb-2">
+              <span className="text-stone-500 font-medium">Device:</span>
+              <span className="font-bold text-stone-800">{brand} {deviceType} {model ? `(${model})` : ''}</span>
             </div>
-            <div className="flex justify-between border-b border-slate-200 pb-2">
-              <span className="text-slate-500 font-medium">Reported Issue:</span>
-              <span className="font-bold text-slate-800">{issueCategory}</span>
+            <div className="flex justify-between border-b border-[#ead8cf] pb-2">
+              <span className="text-stone-500 font-medium">Reported Issue:</span>
+              <span className="font-bold text-stone-800">{issueCategory}</span>
             </div>
-            <div className="flex justify-between border-b border-slate-200 pb-2">
-              <span className="text-slate-500 font-medium">Service Mode:</span>
-              <span className="font-bold text-slate-800">
+            <div className="flex justify-between border-b border-[#ead8cf] pb-2">
+              <span className="text-stone-500 font-medium">Service Mode:</span>
+              <span className="font-bold text-stone-800">
                 {serviceType === 'DOORSTEP_PICKUP' ? 'Doorstep Insured Pickup' : 'Direct Walk-In to Service Hub'}
               </span>
             </div>
             {serviceType === 'DOORSTEP_PICKUP' && pickupAddress && (
               <div className="flex justify-between pt-1">
-                <span className="text-slate-500 font-medium">Pickup Address:</span>
-                <span className="font-bold text-slate-800 text-right max-w-xs">{pickupAddress}</span>
+                <span className="text-stone-500 font-medium">Pickup Address:</span>
+                <span className="font-bold text-stone-800 text-right max-w-xs">{pickupAddress}</span>
               </div>
             )}
           </div>
 
-          <div className="p-4 bg-blue-50/70 rounded-xl border border-blue-200/80 text-xs text-slate-600 mb-6 flex items-center justify-center gap-2">
-            <Phone className="w-4 h-4 text-blue-600 shrink-0" />
-            <span>Need immediate technical assistance? Call direct helpdesk: <strong>+91 98200 12345</strong></span>
+          <div className="p-4 bg-[#fdf0eb] rounded-xl border border-[#f0cfc3] text-xs text-stone-700 mb-6 flex items-center justify-center gap-2">
+            <Phone className="w-4 h-4 text-[#b94a2f] shrink-0" />
+            <span>Need immediate technical assistance? Call direct helpdesk: <strong>+91 86867 55610 / 90301 31800</strong></span>
           </div>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
             <Link
               href="/"
-              className="w-full sm:w-auto px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm rounded-xl shadow-md transition flex items-center justify-center gap-2"
+              className="w-full sm:w-auto px-6 py-3 bg-[#b94a2f] hover:bg-[#9e3b23] text-white font-bold text-sm rounded-xl shadow-md transition flex items-center justify-center gap-2"
             >
               <Home className="w-4 h-4" />
               Back to Home
@@ -167,7 +167,7 @@ function BookRepairContent() {
                 setCustomerPhone('');
                 setPickupAddress('');
               }}
-              className="w-full sm:w-auto px-5 py-3 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm rounded-xl transition"
+              className="w-full sm:w-auto px-5 py-3 bg-[#f7ebe4] hover:bg-[#ead8cf] text-stone-700 font-bold text-sm rounded-xl transition"
             >
               Submit Another Request
             </button>
@@ -178,17 +178,17 @@ function BookRepairContent() {
   }
 
   return (
-    <div className="py-12 bg-slate-50 min-h-screen">
+    <div className="py-12 bg-[#fdf6f2] min-h-screen">
       <div className="max-w-4xl mx-auto px-4 sm:px-6">
         <div className="text-center max-w-xl mx-auto mb-8">
-          <span className="text-xs font-bold text-blue-600 uppercase tracking-widest bg-blue-100 px-3 py-1 rounded-full border border-blue-200">
+          <span className="text-xs font-bold text-[#9e3b23] uppercase tracking-widest bg-[#fdf0eb] px-3 py-1 rounded-full border border-[#f0cfc3]">
             Official Service Booking
           </span>
-          <h1 className="text-3xl font-black text-slate-900 mt-3 tracking-tight">
+          <h1 className="text-3xl font-black text-stone-900 mt-3 tracking-tight">
             Schedule a Diagnostic or Repair
           </h1>
-          <p className="text-sm text-slate-600 mt-2">
-            Walk in to our certified service lab or request doorstep pickup. We will contact you to confirm details.
+          <p className="text-sm text-stone-600 mt-2">
+            Walk in to #250, Chenoy Trade Center, Parklane or request doorstep pickup. We will contact you to confirm details.
           </p>
         </div>
 
@@ -199,19 +199,19 @@ function BookRepairContent() {
           </div>
         )}
 
-        <form onSubmit={handleSubmit} className="bg-white rounded-2xl border border-slate-200 shadow-md p-6 sm:p-8 space-y-8">
+        <form onSubmit={handleSubmit} className="bg-white rounded-2xl border border-[#ead8cf] shadow-md p-6 sm:p-8 space-y-8">
           {/* Section 1: Service Mode */}
           <div>
-            <h3 className="text-sm font-bold uppercase tracking-wider text-slate-900 mb-3 flex items-center gap-2">
-              <span className="w-6 h-6 rounded-full bg-blue-600 text-white flex items-center justify-center text-xs">1</span>
+            <h3 className="text-sm font-bold uppercase tracking-wider text-stone-900 mb-3 flex items-center gap-2">
+              <span className="w-6 h-6 rounded-full bg-[#b94a2f] text-white flex items-center justify-center text-xs">1</span>
               Choose Service Mode
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <label 
                 className={`flex items-start gap-3.5 p-4 rounded-xl border-2 cursor-pointer transition ${
                   serviceType === 'WALK_IN'
-                    ? 'border-blue-600 bg-blue-50/40 text-blue-900'
-                    : 'border-slate-200 hover:border-slate-300'
+                    ? 'border-[#b94a2f] bg-[#fdf0eb]/60 text-stone-900'
+                    : 'border-stone-200 hover:border-stone-300'
                 }`}
               >
                 <input
@@ -219,14 +219,14 @@ function BookRepairContent() {
                   name="serviceType"
                   checked={serviceType === 'WALK_IN'}
                   onChange={() => setServiceType('WALK_IN')}
-                  className="mt-1 text-blue-600"
+                  className="mt-1 accent-[#b94a2f]"
                 />
                 <div>
-                  <h4 className="text-sm font-bold text-slate-900 flex items-center gap-1.5">
-                    <MapPin className="w-4 h-4 text-blue-600" /> Walk-In to Service Center
+                  <h4 className="text-sm font-bold text-stone-900 flex items-center gap-1.5">
+                    <MapPin className="w-4 h-4 text-[#b94a2f]" /> Walk-In to Service Center
                   </h4>
-                  <p className="text-xs text-slate-600 mt-1">
-                    Free 15-minute bench diagnosis while you wait. Central Tech Hub location.
+                  <p className="text-xs text-stone-600 mt-1">
+                    Free 15-minute bench diagnosis while you wait at Chenoy Trade Center, Parklane.
                   </p>
                 </div>
               </label>
@@ -234,8 +234,8 @@ function BookRepairContent() {
               <label 
                 className={`flex items-start gap-3.5 p-4 rounded-xl border-2 cursor-pointer transition ${
                   serviceType === 'DOORSTEP_PICKUP'
-                    ? 'border-blue-600 bg-blue-50/40 text-blue-900'
-                    : 'border-slate-200 hover:border-slate-300'
+                    ? 'border-[#b94a2f] bg-[#fdf0eb]/60 text-stone-900'
+                    : 'border-stone-200 hover:border-stone-300'
                 }`}
               >
                 <input
@@ -243,13 +243,13 @@ function BookRepairContent() {
                   name="serviceType"
                   checked={serviceType === 'DOORSTEP_PICKUP'}
                   onChange={() => setServiceType('DOORSTEP_PICKUP')}
-                  className="mt-1 text-blue-600"
+                  className="mt-1 accent-[#b94a2f]"
                 />
                 <div>
-                  <h4 className="text-sm font-bold text-slate-900 flex items-center gap-1.5">
-                    <Truck className="w-4 h-4 text-blue-600" /> Doorstep Pickup & Delivery
+                  <h4 className="text-sm font-bold text-stone-900 flex items-center gap-1.5">
+                    <Truck className="w-4 h-4 text-[#b94a2f]" /> Doorstep Pickup &amp; Delivery
                   </h4>
-                  <p className="text-xs text-slate-600 mt-1">
+                  <p className="text-xs text-stone-600 mt-1">
                     Insured courier pickup from your home or office. We call you to coordinate timings.
                   </p>
                 </div>
@@ -258,21 +258,21 @@ function BookRepairContent() {
           </div>
 
           {/* Section 2: Device Information */}
-          <div className="pt-6 border-t border-slate-200">
-            <h3 className="text-sm font-bold uppercase tracking-wider text-slate-900 mb-4 flex items-center gap-2">
-              <span className="w-6 h-6 rounded-full bg-blue-600 text-white flex items-center justify-center text-xs">2</span>
-              Device & Hardware Details
+          <div className="pt-6 border-t border-stone-200">
+            <h3 className="text-sm font-bold uppercase tracking-wider text-stone-900 mb-4 flex items-center gap-2">
+              <span className="w-6 h-6 rounded-full bg-[#b94a2f] text-white flex items-center justify-center text-xs">2</span>
+              Device &amp; Hardware Details
             </h3>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div>
-                <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
+                <label className="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1">
                   Device Type *
                 </label>
                 <select
                   value={deviceType}
                   onChange={(e) => setDeviceType(e.target.value)}
-                  className="w-full text-sm font-semibold bg-slate-50 border border-slate-200 text-slate-800 rounded-lg p-2.5 focus:ring-2 focus:ring-blue-600"
+                  className="w-full text-sm font-semibold bg-[#fdf6f2] border border-[#ead8cf] text-stone-800 rounded-lg p-2.5 focus:ring-2 focus:ring-[#b94a2f]"
                 >
                   <option value="Laptop">Windows Laptop</option>
                   <option value="MacBook">Apple MacBook</option>
@@ -284,13 +284,13 @@ function BookRepairContent() {
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
+                <label className="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1">
                   Brand *
                 </label>
                 <select
                   value={brand}
                   onChange={(e) => setBrand(e.target.value)}
-                  className="w-full text-sm font-semibold bg-slate-50 border border-slate-200 text-slate-800 rounded-lg p-2.5 focus:ring-2 focus:ring-blue-600"
+                  className="w-full text-sm font-semibold bg-[#fdf6f2] border border-[#ead8cf] text-stone-800 rounded-lg p-2.5 focus:ring-2 focus:ring-[#b94a2f]"
                 >
                   <option value="Dell">Dell</option>
                   <option value="HP">HP</option>
@@ -298,13 +298,13 @@ function BookRepairContent() {
                   <option value="Apple">Apple</option>
                   <option value="ASUS">ASUS</option>
                   <option value="Acer">Acer</option>
-                  <option value="MSI">MSI</option>
+                  <option value="Toshiba">Toshiba</option>
                   <option value="Custom">Custom Assembled</option>
                 </select>
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
+                <label className="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1">
                   Model / Series (Optional)
                 </label>
                 <input
@@ -312,14 +312,14 @@ function BookRepairContent() {
                   placeholder="e.g. Latitude 5440, ThinkPad T14"
                   value={model}
                   onChange={(e) => setModel(e.target.value)}
-                  className="w-full text-sm font-medium bg-slate-50 border border-slate-200 rounded-lg p-2.5 focus:ring-2 focus:ring-blue-600"
+                  className="w-full text-sm font-medium bg-[#fdf6f2] border border-[#ead8cf] rounded-lg p-2.5 focus:ring-2 focus:ring-[#b94a2f]"
                 />
               </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
               <div>
-                <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
+                <label className="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1">
                   Serial Number / Service Tag (Optional)
                 </label>
                 <input
@@ -327,18 +327,18 @@ function BookRepairContent() {
                   placeholder="e.g. 7X9B2K1 or printed beneath laptop"
                   value={serialNumber}
                   onChange={(e) => setSerialNumber(e.target.value)}
-                  className="w-full text-sm font-medium bg-slate-50 border border-slate-200 rounded-lg p-2.5 focus:ring-2 focus:ring-blue-600 uppercase"
+                  className="w-full text-sm font-medium bg-[#fdf6f2] border border-[#ead8cf] rounded-lg p-2.5 focus:ring-2 focus:ring-[#b94a2f] uppercase"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
+                <label className="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1">
                   Primary Issue / Service Needed *
                 </label>
                 <select
                   value={issueCategory}
                   onChange={(e) => setIssueCategory(e.target.value)}
-                  className="w-full text-sm font-semibold bg-slate-50 border border-slate-200 text-slate-800 rounded-lg p-2.5 focus:ring-2 focus:ring-blue-600"
+                  className="w-full text-sm font-semibold bg-[#fdf6f2] border border-[#ead8cf] text-stone-800 rounded-lg p-2.5 focus:ring-2 focus:ring-[#b94a2f]"
                 >
                   <option value="Broken / Flickering Screen">Broken / Flickering Screen</option>
                   <option value="Motherboard Chip-Level Repair">Motherboard Chip-Level Repair (Dead / No Power)</option>
@@ -346,7 +346,7 @@ function BookRepairContent() {
                   <option value="Liquid Spill & Ultrasonic Cleaning">Liquid Spill / Water Damage</option>
                   <option value="SSD & RAM Speed Upgrade">SSD / RAM Speed Upgrade</option>
                   <option value="Hinge & Body Fabrication">Broken Hinge / Loose Body</option>
-                  <option value="Overheating & Thermal Paste">Overheating & Fan Noise</option>
+                  <option value="Overheating & Thermal Paste">Overheating &amp; Fan Noise</option>
                   <option value="Keyboard / Touchpad Failure">Keyboard / Touchpad Failure</option>
                   <option value="OS Boot Loop / Blue Screen (BSOD)">OS Boot Loop / Blue Screen (BSOD)</option>
                   <option value="General Diagnostics">General Comprehensive Inspection</option>
@@ -355,7 +355,7 @@ function BookRepairContent() {
             </div>
 
             <div className="mt-4">
-              <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
+              <label className="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1">
                 Detailed Problem Description (Optional)
               </label>
               <textarea
@@ -363,21 +363,21 @@ function BookRepairContent() {
                 placeholder="Describe symptoms, when it started, any LED blink codes or recent drops/spills..."
                 value={problemDescription}
                 onChange={(e) => setProblemDescription(e.target.value)}
-                className="w-full text-sm font-medium bg-slate-50 border border-slate-200 rounded-lg p-2.5 focus:ring-2 focus:ring-blue-600"
+                className="w-full text-sm font-medium bg-[#fdf6f2] border border-[#ead8cf] rounded-lg p-2.5 focus:ring-2 focus:ring-[#b94a2f]"
               />
             </div>
           </div>
 
           {/* Section 3: Contact & Address */}
-          <div className="pt-6 border-t border-slate-200">
-            <h3 className="text-sm font-bold uppercase tracking-wider text-slate-900 mb-4 flex items-center gap-2">
-              <span className="w-6 h-6 rounded-full bg-blue-600 text-white flex items-center justify-center text-xs">3</span>
+          <div className="pt-6 border-t border-stone-200">
+            <h3 className="text-sm font-bold uppercase tracking-wider text-stone-900 mb-4 flex items-center gap-2">
+              <span className="w-6 h-6 rounded-full bg-[#b94a2f] text-white flex items-center justify-center text-xs">3</span>
               Customer Contact Information
             </h3>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div>
-                <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
+                <label className="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1">
                   Full Name *
                 </label>
                 <input
@@ -386,26 +386,26 @@ function BookRepairContent() {
                   placeholder="e.g. Anand Varma"
                   value={customerName}
                   onChange={(e) => setCustomerName(e.target.value)}
-                  className="w-full text-sm font-medium bg-slate-50 border border-slate-200 rounded-lg p-2.5 focus:ring-2 focus:ring-blue-600"
+                  className="w-full text-sm font-medium bg-[#fdf6f2] border border-[#ead8cf] rounded-lg p-2.5 focus:ring-2 focus:ring-[#b94a2f]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
+                <label className="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1">
                   Phone Number (for Technician Callback) *
                 </label>
                 <input
                   type="tel"
                   required
-                  placeholder="e.g. 98200 12345"
+                  placeholder="e.g. 86867 55610"
                   value={customerPhone}
                   onChange={(e) => setCustomerPhone(e.target.value)}
-                  className="w-full text-sm font-medium bg-slate-50 border border-slate-200 rounded-lg p-2.5 focus:ring-2 focus:ring-blue-600"
+                  className="w-full text-sm font-medium bg-[#fdf6f2] border border-[#ead8cf] rounded-lg p-2.5 focus:ring-2 focus:ring-[#b94a2f]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
+                <label className="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1">
                   Email Address (Optional)
                 </label>
                 <input
@@ -413,14 +413,14 @@ function BookRepairContent() {
                   placeholder="e.g. anand@company.com"
                   value={customerEmail}
                   onChange={(e) => setCustomerEmail(e.target.value)}
-                  className="w-full text-sm font-medium bg-slate-50 border border-slate-200 rounded-lg p-2.5 focus:ring-2 focus:ring-blue-600"
+                  className="w-full text-sm font-medium bg-[#fdf6f2] border border-[#ead8cf] rounded-lg p-2.5 focus:ring-2 focus:ring-[#b94a2f]"
                 />
               </div>
             </div>
 
             {serviceType === 'DOORSTEP_PICKUP' && (
               <div className="mt-4">
-                <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
+                <label className="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1">
                   Complete Doorstep Pickup Address *
                 </label>
                 <input
@@ -429,14 +429,14 @@ function BookRepairContent() {
                   placeholder="Flat/House number, Building, Street, Landmark, Pincode"
                   value={pickupAddress}
                   onChange={(e) => setPickupAddress(e.target.value)}
-                  className="w-full text-sm font-medium bg-slate-50 border border-slate-200 rounded-lg p-2.5 focus:ring-2 focus:ring-blue-600"
+                  className="w-full text-sm font-medium bg-[#fdf6f2] border border-[#ead8cf] rounded-lg p-2.5 focus:ring-2 focus:ring-[#b94a2f]"
                 />
               </div>
             )}
           </div>
 
-          <div className="pt-6 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div className="flex items-center gap-2 text-xs text-slate-600">
+          <div className="pt-6 border-t border-stone-200 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div className="flex items-center gap-2 text-xs text-stone-600">
               <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
               <span>Free 15-Minute Diagnostic • Certified Technicians • Genuine Spares</span>
             </div>
@@ -444,7 +444,7 @@ function BookRepairContent() {
             <button
               type="submit"
               disabled={submitting}
-              className="w-full sm:w-auto px-10 py-3.5 bg-blue-600 hover:bg-blue-700 active:bg-blue-800 disabled:opacity-50 text-white font-bold text-sm rounded-xl shadow-lg shadow-blue-500/25 transition flex items-center justify-center gap-2"
+              className="w-full sm:w-auto px-10 py-3.5 bg-[#b94a2f] hover:bg-[#9e3b23] active:bg-[#832f1b] disabled:opacity-50 text-white font-bold text-sm rounded-xl shadow-lg shadow-[#b94a2f]/25 transition flex items-center justify-center gap-2"
             >
               {submitting ? 'Submitting...' : 'Submit'}
               <ArrowRight className="w-4 h-4" />
@@ -458,7 +458,7 @@ function BookRepairContent() {
 
 export default function BookRepairPage() {
   return (
-    <Suspense fallback={<div className="py-20 text-center text-slate-500">Loading service booking...</div>}>
+    <Suspense fallback={<div className="py-20 text-center text-stone-500">Loading service booking...</div>}>
       <BookRepairContent />
     </Suspense>
   );

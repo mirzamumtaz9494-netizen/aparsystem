@@ -89,10 +89,28 @@ export interface PCPart {
   brand: string;
   price: number;
   wattage: number;
-  socket?: string; // e.g. LGA1700 or AM5
+  socket?: string; // e.g. LGA1700, AM4, AM5
+  memoryType?: 'DDR4' | 'DDR5';
   formFactor?: string; // ATX, Micro-ATX
   specDetails: string;
   image?: string;
+}
+
+export interface PCBuildInquiry {
+  id: string;
+  customerName: string;
+  customerPhone: string;
+  customerEmail?: string;
+  parts: {
+    category: string;
+    name: string;
+    brand: string;
+    price: number;
+  }[];
+  totalPrice: number;
+  estimatedWatts: number;
+  status: 'NEW' | 'CONTACTED';
+  createdAt: string;
 }
 
 export interface AMCInquiry {

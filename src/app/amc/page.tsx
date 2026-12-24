@@ -76,58 +76,58 @@ function AMCContent() {
   };
 
   return (
-    <div className="py-12 bg-slate-50 min-h-screen">
+    <div className="py-12 bg-[#fdf6f2] min-h-screen">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-12">
-          <span className="text-xs font-bold text-blue-600 uppercase tracking-widest bg-blue-100 px-3 py-1 rounded-full border border-blue-200">
+          <span className="text-xs font-bold text-[#9e3b23] uppercase tracking-widest bg-[#fdf0eb] px-3 py-1 rounded-full border border-[#f0cfc3]">
             Enterprise IT Infrastructure
           </span>
-          <h1 className="text-3xl sm:text-4xl font-black text-slate-900 mt-3 tracking-tight">
+          <h1 className="text-3xl sm:text-4xl font-black text-stone-900 mt-3 tracking-tight">
             Corporate Annual Maintenance Contracts (AMC)
           </h1>
-          <p className="text-sm sm:text-base text-slate-600 mt-2">
+          <p className="text-sm sm:text-base text-stone-600 mt-2">
             Eliminate tech bottlenecks and unplanned IT breakdowns. Serving 150+ corporations, software companies, and educational labs.
           </p>
         </div>
 
         {/* Value Metrics Bar */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12">
-          <div className="bg-white p-5 rounded-2xl border border-slate-200 text-center">
-            <span className="text-2xl font-black text-blue-600">{'< 4 Hours'}</span>
-            <p className="text-xs font-bold text-slate-700 mt-1">Guaranteed On-Site SLA</p>
+          <div className="bg-white p-5 rounded-2xl border border-[#ead8cf] text-center">
+            <span className="text-2xl font-black text-[#b94a2f]">{'< 4 Hours'}</span>
+            <p className="text-xs font-bold text-stone-700 mt-1">Guaranteed On-Site SLA</p>
           </div>
-          <div className="bg-white p-5 rounded-2xl border border-slate-200 text-center">
+          <div className="bg-white p-5 rounded-2xl border border-[#ead8cf] text-center">
             <span className="text-2xl font-black text-emerald-600">100% Free</span>
-            <p className="text-xs font-bold text-slate-700 mt-1">Standby Buffer Laptops</p>
+            <p className="text-xs font-bold text-stone-700 mt-1">Standby Buffer Laptops</p>
           </div>
-          <div className="bg-white p-5 rounded-2xl border border-slate-200 text-center">
-            <span className="text-2xl font-black text-blue-600">Monthly</span>
-            <p className="text-xs font-bold text-slate-700 mt-1">Preventive Health Audits</p>
+          <div className="bg-white p-5 rounded-2xl border border-[#ead8cf] text-center">
+            <span className="text-2xl font-black text-[#b94a2f]">Monthly</span>
+            <p className="text-xs font-bold text-stone-700 mt-1">Preventive Health Audits</p>
           </div>
-          <div className="bg-white p-5 rounded-2xl border border-slate-200 text-center">
-            <span className="text-2xl font-black text-purple-600">Zero</span>
-            <p className="text-xs font-bold text-slate-700 mt-1">Hidden Call-Out Fees</p>
+          <div className="bg-white p-5 rounded-2xl border border-[#ead8cf] text-center">
+            <span className="text-2xl font-black text-amber-600">Zero</span>
+            <p className="text-xs font-bold text-stone-700 mt-1">Hidden Call-Out Fees</p>
           </div>
         </div>
 
         {/* Plans Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-16 items-stretch">
           {/* Plan 1 */}
-          <div className={`p-7 rounded-3xl bg-white border flex flex-col justify-between ${plan === 'Standard' ? 'border-2 border-blue-600 shadow-xl' : 'border-slate-200 shadow-sm'}`}>
+          <div className={`p-7 rounded-3xl bg-white border flex flex-col justify-between ${plan === 'Standard' ? 'border-2 border-[#b94a2f] shadow-xl' : 'border-[#ead8cf] shadow-sm'}`}>
             <div>
-              <span className="text-xs font-bold text-blue-600 uppercase tracking-wide">5 - 15 Systems</span>
-              <h3 className="text-xl font-bold text-slate-900 mt-1">Standard Corporate</h3>
-              <p className="text-xs text-slate-500 mt-1">Quarterly tune-ups and on-demand breakdown support.</p>
+              <span className="text-xs font-bold text-[#b94a2f] uppercase tracking-wide">5 - 15 Systems</span>
+              <h3 className="text-xl font-bold text-stone-900 mt-1">Standard Corporate</h3>
+              <p className="text-xs text-stone-500 mt-1">Quarterly tune-ups and on-demand breakdown support.</p>
 
-              <div className="my-5 pb-5 border-b border-slate-100">
-                <span className="text-3xl font-black text-slate-900">₹499</span>
-                <span className="text-xs text-slate-500"> / system / quarter</span>
+              <div className="my-5 pb-5 border-b border-stone-100">
+                <span className="text-3xl font-black text-stone-900">₹499</span>
+                <span className="text-xs text-stone-500"> / system / quarter</span>
               </div>
 
-              <ul className="space-y-2.5 text-xs text-slate-600">
+              <ul className="space-y-2.5 text-xs text-stone-600">
                 <li className="flex items-center gap-2"><Check className="w-4 h-4 text-emerald-600 shrink-0" /> Quarterly deep internal dust cleanup</li>
-                <li className="flex items-center gap-2"><Check className="w-4 h-4 text-emerald-600 shrink-0" /> OS health & antivirus patch updates</li>
+                <li className="flex items-center gap-2"><Check className="w-4 h-4 text-emerald-600 shrink-0" /> OS health &amp; antivirus patch updates</li>
                 <li className="flex items-center gap-2"><Check className="w-4 h-4 text-emerald-600 shrink-0" /> 3 breakdown emergency visits included</li>
                 <li className="flex items-center gap-2"><Check className="w-4 h-4 text-emerald-600 shrink-0" /> 15% discount on all spare parts</li>
               </ul>
@@ -135,68 +135,68 @@ function AMCContent() {
 
             <button
               onClick={() => setPlan('Standard')}
-              className={`mt-6 w-full py-2.5 rounded-xl text-xs font-bold transition ${plan === 'Standard' ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}`}
+              className={`mt-6 w-full py-2.5 rounded-xl text-xs font-bold transition ${plan === 'Standard' ? 'bg-[#b94a2f] text-white' : 'bg-[#fdf6f2] text-stone-700 hover:bg-[#f7ebe4] border border-[#ead8cf]'}`}
             >
               {plan === 'Standard' ? 'Selected Plan' : 'Select Plan'}
             </button>
           </div>
 
           {/* Plan 2 */}
-          <div className={`p-7 rounded-3xl bg-white border flex flex-col justify-between relative ${plan === 'Business Pro' ? 'border-2 border-blue-600 shadow-2xl' : 'border-slate-200 shadow-sm'}`}>
-            <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-blue-600 text-white text-[10px] font-black uppercase tracking-wider px-3 py-1 rounded-full shadow-sm">
+          <div className={`p-7 rounded-3xl bg-white border flex flex-col justify-between relative ${plan === 'Business Pro' ? 'border-2 border-[#b94a2f] shadow-2xl' : 'border-[#ead8cf] shadow-sm'}`}>
+            <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-[#b94a2f] text-white text-[10px] font-black uppercase tracking-wider px-3 py-1 rounded-full shadow-sm">
               Most Popular
             </div>
 
             <div>
-              <span className="text-xs font-bold text-blue-600 uppercase tracking-wide">15 - 50 Systems</span>
-              <h3 className="text-xl font-bold text-slate-900 mt-1">Business Pro AMC</h3>
-              <p className="text-xs text-slate-500 mt-1">Guaranteed 4-hour SLA & standby laptops.</p>
+              <span className="text-xs font-bold text-[#b94a2f] uppercase tracking-wide">15 - 50 Systems</span>
+              <h3 className="text-xl font-bold text-stone-900 mt-1">Business Pro AMC</h3>
+              <p className="text-xs text-stone-500 mt-1">Guaranteed 4-hour SLA &amp; standby laptops.</p>
 
-              <div className="my-5 pb-5 border-b border-slate-100">
-                <span className="text-3xl font-black text-slate-900">₹899</span>
-                <span className="text-xs text-slate-500"> / system / quarter</span>
+              <div className="my-5 pb-5 border-b border-stone-100">
+                <span className="text-3xl font-black text-stone-900">₹899</span>
+                <span className="text-xs text-stone-500"> / system / quarter</span>
               </div>
 
-              <ul className="space-y-2.5 text-xs text-slate-600">
+              <ul className="space-y-2.5 text-xs text-stone-600">
                 <li className="flex items-center gap-2"><Check className="w-4 h-4 text-emerald-600 shrink-0" /> Monthly on-site preventive visit</li>
                 <li className="flex items-center gap-2"><Check className="w-4 h-4 text-emerald-600 shrink-0" /> <strong>Unlimited breakdown visits</strong></li>
                 <li className="flex items-center gap-2"><Check className="w-4 h-4 text-emerald-600 shrink-0" /> Free buffer standby laptops</li>
-                <li className="flex items-center gap-2"><Check className="w-4 h-4 text-emerald-600 shrink-0" /> Network & Wi-Fi router tuning</li>
+                <li className="flex items-center gap-2"><Check className="w-4 h-4 text-emerald-600 shrink-0" /> Network &amp; Wi-Fi router tuning</li>
                 <li className="flex items-center gap-2"><Check className="w-4 h-4 text-emerald-600 shrink-0" /> Scheduled automated data backup audit</li>
               </ul>
             </div>
 
             <button
               onClick={() => setPlan('Business Pro')}
-              className={`mt-6 w-full py-2.5 rounded-xl text-xs font-bold transition ${plan === 'Business Pro' ? 'bg-blue-600 text-white shadow-md' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}`}
+              className={`mt-6 w-full py-2.5 rounded-xl text-xs font-bold transition ${plan === 'Business Pro' ? 'bg-[#b94a2f] text-white shadow-md' : 'bg-[#fdf6f2] text-stone-700 hover:bg-[#f7ebe4] border border-[#ead8cf]'}`}
             >
               {plan === 'Business Pro' ? 'Selected Plan' : 'Select Plan'}
             </button>
           </div>
 
           {/* Plan 3 */}
-          <div className={`p-7 rounded-3xl bg-white border flex flex-col justify-between ${plan === 'Enterprise 24/7' ? 'border-2 border-blue-600 shadow-xl' : 'border-slate-200 shadow-sm'}`}>
+          <div className={`p-7 rounded-3xl bg-white border flex flex-col justify-between ${plan === 'Enterprise 24/7' ? 'border-2 border-[#b94a2f] shadow-xl' : 'border-[#ead8cf] shadow-sm'}`}>
             <div>
-              <span className="text-xs font-bold text-blue-600 uppercase tracking-wide">50+ Systems</span>
-              <h3 className="text-xl font-bold text-slate-900 mt-1">Enterprise 24/7</h3>
-              <p className="text-xs text-slate-500 mt-1">Dedicated resident on-site engineer & server management.</p>
+              <span className="text-xs font-bold text-[#b94a2f] uppercase tracking-wide">50+ Systems</span>
+              <h3 className="text-xl font-bold text-stone-900 mt-1">Enterprise 24/7</h3>
+              <p className="text-xs text-stone-500 mt-1">Dedicated resident on-site engineer &amp; server management.</p>
 
-              <div className="my-5 pb-5 border-b border-slate-100">
-                <span className="text-3xl font-black text-slate-900">Custom</span>
-                <span className="text-xs text-slate-500"> / tailored enterprise SLA</span>
+              <div className="my-5 pb-5 border-b border-stone-100">
+                <span className="text-3xl font-black text-stone-900">Custom</span>
+                <span className="text-xs text-stone-500"> / tailored enterprise SLA</span>
               </div>
 
-              <ul className="space-y-2.5 text-xs text-slate-600">
+              <ul className="space-y-2.5 text-xs text-stone-600">
                 <li className="flex items-center gap-2"><Check className="w-4 h-4 text-emerald-600 shrink-0" /> Dedicated resident engineer on-site</li>
                 <li className="flex items-center gap-2"><Check className="w-4 h-4 text-emerald-600 shrink-0" /> 2-Hour emergency critical SLA</li>
-                <li className="flex items-center gap-2"><Check className="w-4 h-4 text-emerald-600 shrink-0" /> Server, Active Directory & Firewall</li>
+                <li className="flex items-center gap-2"><Check className="w-4 h-4 text-emerald-600 shrink-0" /> Server, Active Directory &amp; Firewall</li>
                 <li className="flex items-center gap-2"><Check className="w-4 h-4 text-emerald-600 shrink-0" /> Thermal camera server rack audit</li>
               </ul>
             </div>
 
             <button
               onClick={() => setPlan('Enterprise 24/7')}
-              className={`mt-6 w-full py-2.5 rounded-xl text-xs font-bold transition ${plan === 'Enterprise 24/7' ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}`}
+              className={`mt-6 w-full py-2.5 rounded-xl text-xs font-bold transition ${plan === 'Enterprise 24/7' ? 'bg-[#b94a2f] text-white' : 'bg-[#fdf6f2] text-stone-700 hover:bg-[#f7ebe4] border border-[#ead8cf]'}`}
             >
               {plan === 'Enterprise 24/7' ? 'Selected Plan' : 'Select Plan'}
             </button>
@@ -204,21 +204,21 @@ function AMCContent() {
         </div>
 
         {/* Corporate Proposal Request Form */}
-        <div className="max-w-3xl mx-auto bg-white rounded-3xl border border-slate-200 shadow-xl p-8 sm:p-10">
+        <div className="max-w-3xl mx-auto bg-white rounded-3xl border border-[#ead8cf] shadow-xl p-8 sm:p-10">
           <div className="text-center mb-8">
-            <h2 className="text-2xl font-black text-slate-900 tracking-tight">
+            <h2 className="text-2xl font-black text-stone-900 tracking-tight">
               Request Customized Corporate AMC Proposal
             </h2>
-            <p className="text-xs sm:text-sm text-slate-500 mt-1">
-              Selected Tier: <strong className="text-blue-600">{plan}</strong>. Our enterprise relations director will prepare an official proposal.
+            <p className="text-xs sm:text-sm text-stone-500 mt-1">
+              Selected Tier: <strong className="text-[#b94a2f]">{plan}</strong>. Our enterprise relations director will prepare an official proposal.
             </p>
           </div>
 
           {submitted ? (
             <div className="p-8 bg-emerald-50 border border-emerald-200 rounded-2xl text-center">
               <CheckCircle2 className="w-12 h-12 text-emerald-600 mx-auto mb-3" />
-              <h3 className="text-lg font-bold text-slate-900">Proposal Request Received!</h3>
-              <p className="text-xs text-slate-600 mt-1 max-w-md mx-auto">
+              <h3 className="text-lg font-bold text-stone-900">Proposal Request Received!</h3>
+              <p className="text-xs text-stone-600 mt-1 max-w-md mx-auto">
                 Thank you, {contactPerson}. Our enterprise team will draft the SLA proposal for {companyName} ({systemCount} systems under {plan} AMC) and call you at {phone}.
               </p>
               <button
@@ -238,7 +238,7 @@ function AMCContent() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
+                  <label className="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1">
                     Company / Organization Name *
                   </label>
                   <input
@@ -247,13 +247,13 @@ function AMCContent() {
                     placeholder="e.g. Acme Tech Solutions Pvt Ltd"
                     value={companyName}
                     onChange={(e) => setCompanyName(e.target.value)}
-                    className="w-full text-xs font-medium bg-slate-50 border border-slate-200 rounded-xl p-3 focus:ring-2 focus:ring-blue-600"
+                    className="w-full text-xs font-medium bg-[#fdf6f2] border border-[#ead8cf] rounded-xl p-3 focus:ring-2 focus:ring-[#b94a2f]"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
-                    Contact Person Name & Designation *
+                  <label className="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1">
+                    Contact Person Name &amp; Designation *
                   </label>
                   <input
                     type="text"
@@ -261,28 +261,28 @@ function AMCContent() {
                     placeholder="e.g. Ramesh Varma (IT Manager)"
                     value={contactPerson}
                     onChange={(e) => setContactPerson(e.target.value)}
-                    className="w-full text-xs font-medium bg-slate-50 border border-slate-200 rounded-xl p-3 focus:ring-2 focus:ring-blue-600"
+                    className="w-full text-xs font-medium bg-[#fdf6f2] border border-[#ead8cf] rounded-xl p-3 focus:ring-2 focus:ring-[#b94a2f]"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
+                  <label className="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1">
                     Phone Number *
                   </label>
                   <input
                     type="tel"
                     required
-                    placeholder="e.g. 98200 12345"
+                    placeholder="e.g. 86867 55610"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
-                    className="w-full text-xs font-medium bg-slate-50 border border-slate-200 rounded-xl p-3 focus:ring-2 focus:ring-blue-600"
+                    className="w-full text-xs font-medium bg-[#fdf6f2] border border-[#ead8cf] rounded-xl p-3 focus:ring-2 focus:ring-[#b94a2f]"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
+                  <label className="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1">
                     Official Work Email
                   </label>
                   <input
@@ -290,31 +290,31 @@ function AMCContent() {
                     placeholder="e.g. it@acmetech.in"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="w-full text-xs font-medium bg-slate-50 border border-slate-200 rounded-xl p-3 focus:ring-2 focus:ring-blue-600"
+                    className="w-full text-xs font-medium bg-[#fdf6f2] border border-[#ead8cf] rounded-xl p-3 focus:ring-2 focus:ring-[#b94a2f]"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
+                  <label className="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1">
                     Office Location
                   </label>
                   <input
                     type="text"
-                    placeholder="e.g. Cyber City, Phase 2"
+                    placeholder="e.g. Parklane, Secunderabad"
                     value={location}
                     onChange={(e) => setLocation(e.target.value)}
-                    className="w-full text-xs font-medium bg-slate-50 border border-slate-200 rounded-xl p-3 focus:ring-2 focus:ring-blue-600"
+                    className="w-full text-xs font-medium bg-[#fdf6f2] border border-[#ead8cf] rounded-xl p-3 focus:ring-2 focus:ring-[#b94a2f]"
                   />
                 </div>
               </div>
 
               {/* Number of Systems Slider */}
-              <div className="p-4 bg-slate-50 rounded-2xl border border-slate-100">
+              <div className="p-4 bg-[#fdf6f2] rounded-2xl border border-[#ead8cf]">
                 <div className="flex justify-between items-center mb-2">
-                  <label className="text-xs font-bold text-slate-700 uppercase tracking-wider">
-                    Total Laptops & Desktops to Cover
+                  <label className="text-xs font-bold text-stone-700 uppercase tracking-wider">
+                    Total Laptops &amp; Desktops to Cover
                   </label>
-                  <span className="text-base font-black text-blue-600">{systemCount} Units</span>
+                  <span className="text-base font-black text-[#b94a2f]">{systemCount} Units</span>
                 </div>
                 <input
                   type="range"
@@ -323,9 +323,9 @@ function AMCContent() {
                   step="5"
                   value={systemCount}
                   onChange={(e) => setSystemCount(Number(e.target.value))}
-                  className="w-full accent-blue-600"
+                  className="w-full accent-[#b94a2f]"
                 />
-                <div className="flex justify-between text-[10px] text-slate-400 mt-1">
+                <div className="flex justify-between text-[10px] text-stone-400 mt-1">
                   <span>5 PCs</span>
                   <span>50 PCs</span>
                   <span>100 PCs</span>
@@ -336,7 +336,7 @@ function AMCContent() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="w-full py-3.5 bg-blue-600 hover:bg-blue-700 active:bg-blue-800 disabled:opacity-50 text-white font-bold text-sm rounded-xl shadow-lg shadow-blue-500/25 transition flex items-center justify-center gap-2"
+                className="w-full py-3.5 bg-[#b94a2f] hover:bg-[#9e3b23] active:bg-[#832f1b] disabled:opacity-50 text-white font-bold text-sm rounded-xl shadow-lg shadow-[#b94a2f]/25 transition flex items-center justify-center gap-2"
               >
                 <Send className="w-4 h-4" />
                 {submitting ? 'Generating Proposal Request...' : 'Send Proposal Request & Schedule Site Audit'}
@@ -351,7 +351,7 @@ function AMCContent() {
 
 export default function AMCPage() {
   return (
-    <Suspense fallback={<div className="py-20 text-center text-slate-500">Loading AMC...</div>}>
+    <Suspense fallback={<div className="py-20 text-center text-stone-500">Loading AMC...</div>}>
       <AMCContent />
     </Suspense>
   );
