@@ -149,16 +149,16 @@ export default function ServicesGrid() {
                   </div>
                 </div>
 
-                <div className="pt-5 mt-5 border-t border-amber-100 flex items-center justify-between">
-                  <div className="flex items-center gap-1.5 text-xs font-semibold text-emerald-700">
+                <div className="pt-5 mt-5 border-t border-amber-100 flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-1.5 text-xs font-semibold text-emerald-700 min-w-0">
                     <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
-                    <span className="text-[11px] font-bold">{s.warranty}</span>
+                    <span className="text-[11px] font-bold leading-tight">{s.warranty}</span>
                   </div>
                   <Link
                     href={`/book-repair?issue=${encodeURIComponent(s.id)}`}
-                    className="inline-flex items-center gap-1 text-xs font-extrabold text-stone-950 bg-amber-400 hover:bg-amber-500 px-3 py-1.5 rounded-lg transition"
+                    className="inline-flex items-center gap-1 text-xs font-extrabold text-stone-950 bg-amber-400 hover:bg-amber-500 px-3 py-1.5 rounded-lg transition whitespace-nowrap shrink-0"
                   >
-                    Book Service <ArrowRight className="w-3 h-3" />
+                    Book Service <ArrowRight className="w-3 h-3 shrink-0" />
                   </Link>
                 </div>
               </div>
