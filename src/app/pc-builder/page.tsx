@@ -255,11 +255,11 @@ export default function PCBuilderPage() {
   };
 
   return (
-    <div className="py-12 bg-[#fdf6f2] min-h-screen">
+    <div className="py-12 bg-[#fffbeb] min-h-screen">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Page Header */}
         <div className="text-center max-w-2xl mx-auto mb-8">
-          <span className="text-xs font-bold text-[#9e3b23] uppercase tracking-widest bg-[#fdf0eb] px-3 py-1 rounded-full border border-[#f0cfc3]">
+          <span className="text-xs font-bold text-amber-900 uppercase tracking-widest bg-amber-100 px-3 py-1 rounded-full border border-amber-300">
             Apar Custom Lab
           </span>
           <h1 className="text-3xl sm:text-4xl font-black text-stone-900 mt-3 tracking-tight">
@@ -271,10 +271,10 @@ export default function PCBuilderPage() {
         </div>
 
         {/* Quick Start Presets (Basic -> Pro) */}
-        <div className="mb-8 bg-white rounded-2xl border border-[#ead8cf] p-4 sm:p-5 shadow-xs">
+        <div className="mb-8 bg-white rounded-2xl border border-amber-200 p-4 sm:p-5 shadow-xs">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
             <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-stone-700">
-              <Sparkles className="w-4 h-4 text-[#b94a2f]" />
+              <Sparkles className="w-4 h-4 text-amber-700" />
               <span>Quick Start Presets (Choose Tier or Customize Below)</span>
             </div>
             <button
@@ -298,8 +298,8 @@ export default function PCBuilderPage() {
                   onClick={() => applyPreset(preset.id, parts)}
                   className={`text-left p-3.5 rounded-xl border transition ${
                     isActive
-                      ? 'border-[#b94a2f] bg-[#fdf0eb]/80 ring-1 ring-[#b94a2f]'
-                      : 'border-[#ead8cf] bg-[#fdf6f2]/60 hover:border-[#b94a2f]/60 hover:bg-white'
+                      ? 'border-amber-500 bg-amber-100/70 ring-1 ring-amber-500'
+                      : 'border-amber-200 bg-[#fffbeb] hover:border-amber-400 hover:bg-white'
                   }`}
                 >
                   <div className="text-xs font-extrabold text-stone-900">{preset.label}</div>
@@ -321,11 +321,11 @@ export default function PCBuilderPage() {
               return (
                 <div
                   key={cat.type}
-                  className="bg-white rounded-2xl border border-[#ead8cf] p-5 shadow-xs transition hover:border-[#b94a2f]/50"
+                  className="bg-white rounded-2xl border border-amber-200 p-5 shadow-xs transition hover:border-amber-400"
                 >
                   <div className="flex items-center justify-between mb-3">
                     <div className="flex items-center gap-2.5">
-                      <div className="w-8 h-8 rounded-lg bg-[#fdf0eb] text-[#b94a2f] flex items-center justify-center font-bold">
+                      <div className="w-8 h-8 rounded-lg bg-amber-100 text-amber-800 flex items-center justify-center font-bold">
                         <Icon className="w-4 h-4" />
                       </div>
                       <h3 className="text-sm font-bold text-stone-900">{cat.title}</h3>
@@ -338,7 +338,7 @@ export default function PCBuilderPage() {
                           setActivePreset('custom');
                           cat.setFn(null);
                         }}
-                        className="text-[11px] text-red-500 hover:text-red-700 flex items-center gap-1 font-semibold"
+                        className="text-[11px] text-red-600 hover:text-red-700 flex items-center gap-1 font-semibold"
                       >
                         <Trash2 className="w-3 h-3" /> Remove
                       </button>
@@ -354,7 +354,7 @@ export default function PCBuilderPage() {
                       const found = available.find(p => p.id === e.target.value);
                       cat.setFn(found || null);
                     }}
-                    className="w-full text-sm font-semibold bg-[#fdf6f2] border border-[#ead8cf] text-stone-800 rounded-xl p-3 focus:outline-none focus:ring-2 focus:ring-[#b94a2f] focus:bg-white"
+                    className="w-full text-sm font-semibold bg-[#fffbeb] border border-amber-200 text-stone-800 rounded-xl p-3 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:bg-white"
                   >
                     <option value="">-- Choose {cat.title} --</option>
                     {available.map((item) => (
@@ -366,13 +366,13 @@ export default function PCBuilderPage() {
 
                   {/* Selected Card Preview */}
                   {selected && (
-                    <div className="mt-3 p-3 bg-[#fdf0eb]/60 rounded-xl border border-[#f0cfc3] flex items-center justify-between text-xs">
+                    <div className="mt-3 p-3 bg-amber-50 rounded-xl border border-amber-200 flex items-center justify-between text-xs">
                       <div>
                         <span className="font-bold text-stone-800">{selected.name}</span>
                         <p className="text-stone-500 text-[11px] mt-0.5">{selected.specDetails}</p>
                       </div>
                       <div className="text-right shrink-0 ml-4">
-                        <span className="font-black text-[#b94a2f] text-sm">
+                        <span className="font-black text-amber-800 text-sm">
                           {selected.price === 0 ? 'Included' : `₹${selected.price.toLocaleString('en-IN')}`}
                         </span>
                         {selected.wattage > 0 && (
@@ -388,8 +388,8 @@ export default function PCBuilderPage() {
 
           {/* Right Column: Build Summary & Live Calculation (4 Cols) */}
           <div className="lg:col-span-4 sticky top-28 space-y-4">
-            <div className="bg-white rounded-2xl border border-[#ead8cf] shadow-xl p-6">
-              <h3 className="text-base font-bold text-stone-900 pb-3 border-b border-stone-100">
+            <div className="bg-white rounded-2xl border border-amber-200 shadow-xl p-6">
+              <h3 className="text-base font-bold text-stone-900 pb-3 border-b border-amber-100">
                 Build Summary &amp; Estimate
               </h3>
 
@@ -415,7 +415,7 @@ export default function PCBuilderPage() {
               )}
 
               {selectedPSU && !isPowerSufficient && (
-                <div className="mt-4 p-3 bg-amber-50 border border-amber-200 rounded-xl text-xs text-amber-800 flex items-start gap-2">
+                <div className="mt-4 p-3 bg-amber-50 border border-amber-300 rounded-xl text-xs text-amber-900 flex items-start gap-2">
                   <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5 text-amber-600" />
                   <div>
                     <strong className="block">PSU Headroom Low</strong>
@@ -425,28 +425,28 @@ export default function PCBuilderPage() {
               )}
 
               {/* Power Consumption Meter */}
-              <div className="mt-5 p-4 bg-[#fdf6f2] rounded-xl border border-[#ead8cf]">
+              <div className="mt-5 p-4 bg-[#fffbeb] rounded-xl border border-amber-200">
                 <div className="flex items-center justify-between text-xs mb-1.5">
                   <span className="font-semibold text-stone-600 flex items-center gap-1">
                     <Zap className="w-3.5 h-3.5 text-amber-500" /> Est. Peak Draw
                   </span>
                   <span className="font-bold text-stone-900">{estimatedWatts} Watts</span>
                 </div>
-                <div className="w-full bg-[#ead8cf] h-2 rounded-full overflow-hidden">
+                <div className="w-full bg-amber-200 h-2 rounded-full overflow-hidden">
                   <div 
                     className={`h-full transition-all duration-500 ${
-                      !isPowerSufficient && selectedPSU ? 'bg-amber-500' : 'bg-[#b94a2f]'
+                      !isPowerSufficient && selectedPSU ? 'bg-red-500' : 'bg-amber-500'
                     }`}
                     style={{ width: `${Math.min(100, (estimatedWatts / (psuWattage || 850)) * 100)}%` }}
                   ></div>
                 </div>
-                <span className="text-[10px] text-stone-400 mt-1 block">
+                <span className="text-[10px] text-stone-500 mt-1 block">
                   Power Supply Selected: {psuWattage > 0 ? `${psuWattage}W` : 'Not Selected'}
                 </span>
               </div>
 
               {/* Itemized Parts Mini-List */}
-              <div className="mt-5 space-y-2 border-t border-stone-100 pt-4 max-h-48 overflow-y-auto pr-1">
+              <div className="mt-5 space-y-2 border-t border-amber-100 pt-4 max-h-48 overflow-y-auto pr-1">
                 {selectedList.length === 0 ? (
                   <p className="text-xs text-stone-400 text-center py-2">Select parts from the left or choose a preset above.</p>
                 ) : (
@@ -462,11 +462,11 @@ export default function PCBuilderPage() {
               </div>
 
               {/* Total Calculation */}
-              <div className="mt-6 pt-4 border-t border-stone-200">
+              <div className="mt-6 pt-4 border-t border-amber-200">
                 <div className="flex items-baseline justify-between">
                   <span className="text-xs font-bold text-stone-500 uppercase tracking-wider">Estimated Total</span>
                   <div className="text-right">
-                    <span className="text-2xl font-black text-[#b94a2f]">
+                    <span className="text-2xl font-black text-amber-800">
                       ₹{totalPrice.toLocaleString('en-IN')}
                     </span>
                     <span className="block text-[10px] text-stone-400">Includes 18% GST + Professional Assembly</span>
@@ -511,7 +511,7 @@ export default function PCBuilderPage() {
                     placeholder="Your Full Name"
                     value={customerName}
                     onChange={(e) => setCustomerName(e.target.value)}
-                    className="w-full text-xs font-medium bg-[#fdf6f2] border border-[#ead8cf] rounded-lg p-2.5 focus:ring-2 focus:ring-[#b94a2f]"
+                    className="w-full text-xs font-medium bg-[#fffbeb] border border-amber-200 rounded-lg p-2.5 focus:ring-2 focus:ring-amber-500"
                   />
                   <input
                     type="tel"
@@ -519,19 +519,19 @@ export default function PCBuilderPage() {
                     placeholder="Phone Number for Quotation *"
                     value={customerPhone}
                     onChange={(e) => setCustomerPhone(e.target.value)}
-                    className="w-full text-xs font-medium bg-[#fdf6f2] border border-[#ead8cf] rounded-lg p-2.5 focus:ring-2 focus:ring-[#b94a2f]"
+                    className="w-full text-xs font-medium bg-[#fffbeb] border border-amber-200 rounded-lg p-2.5 focus:ring-2 focus:ring-amber-500"
                   />
                   <input
                     type="email"
                     placeholder="Email Address (Optional)"
                     value={customerEmail}
                     onChange={(e) => setCustomerEmail(e.target.value)}
-                    className="w-full text-xs font-medium bg-[#fdf6f2] border border-[#ead8cf] rounded-lg p-2.5 focus:ring-2 focus:ring-[#b94a2f]"
+                    className="w-full text-xs font-medium bg-[#fffbeb] border border-amber-200 rounded-lg p-2.5 focus:ring-2 focus:ring-amber-500"
                   />
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="w-full py-3 bg-[#b94a2f] hover:bg-[#9e3b23] active:bg-[#832f1b] disabled:opacity-50 text-white font-bold text-xs rounded-xl shadow-md transition flex items-center justify-center gap-2"
+                    className="w-full py-3 bg-amber-400 hover:bg-amber-500 active:bg-amber-600 disabled:opacity-50 text-stone-950 font-extrabold text-xs rounded-xl shadow-md transition flex items-center justify-center gap-2"
                   >
                     <Send className="w-3.5 h-3.5" />
                     {submitting ? 'Submitting...' : 'Send Build to Technician'}
@@ -539,7 +539,7 @@ export default function PCBuilderPage() {
                   <button
                     type="button"
                     onClick={() => window.print()}
-                    className="w-full py-2.5 bg-[#f7ebe4] hover:bg-[#ead8cf] text-stone-700 font-bold text-xs rounded-xl transition flex items-center justify-center gap-2"
+                    className="w-full py-2.5 bg-amber-100 hover:bg-amber-200 text-stone-800 font-bold text-xs rounded-xl transition flex items-center justify-center gap-2"
                   >
                     <Printer className="w-3.5 h-3.5" />
                     Print Configuration Sheet

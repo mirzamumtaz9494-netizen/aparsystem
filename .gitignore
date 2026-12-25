@@ -20,6 +20,7 @@
 # production
 /build
 /godaddy-deploy/
+/godaddy-aparsystems-static/
 /*.zip
 
 # misc

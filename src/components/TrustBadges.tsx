@@ -26,10 +26,10 @@ export default function TrustBadges() {
   ];
 
   return (
-    <section className="py-12 bg-white border-b border-[#ead8cf]">
+    <section className="py-12 bg-white border-b border-amber-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-10">
-          <span className="text-xs font-bold text-[#b94a2f] uppercase tracking-widest bg-[#fdf0eb] px-3 py-1 rounded-full border border-[#f0cfc3]">
+          <span className="text-xs font-bold text-amber-900 uppercase tracking-widest bg-amber-100 px-3 py-1 rounded-full border border-amber-300">
             Why Apar Systems
           </span>
           <h2 className="text-2xl sm:text-3xl font-black text-stone-900 mt-3 tracking-tight">
@@ -46,12 +46,12 @@ export default function TrustBadges() {
             return (
               <div 
                 key={idx}
-                className="p-6 rounded-2xl bg-[#fdf6f2] hover:bg-white border border-[#ead8cf] hover:border-[#b94a2f] hover:shadow-lg hover:shadow-[#b94a2f]/10 transition duration-300 group"
+                className="p-6 rounded-2xl bg-[#fffbeb] hover:bg-white border border-amber-200 hover:border-amber-400 hover:shadow-lg hover:shadow-amber-500/10 transition duration-300 group"
               >
-                <div className="w-12 h-12 rounded-xl bg-[#faece6] text-[#b94a2f] flex items-center justify-center group-hover:bg-[#b94a2f] group-hover:text-white transition">
+                <div className="w-12 h-12 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center group-hover:bg-amber-400 group-hover:text-stone-950 transition">
                   <Icon className="w-6 h-6" />
                 </div>
-                <h3 className="text-base font-bold text-stone-900 mt-4 group-hover:text-[#b94a2f] transition">
+                <h3 className="text-base font-bold text-stone-900 mt-4 group-hover:text-amber-800 transition">
                   {pillar.title}
                 </h3>
                 <p className="text-xs text-stone-600 leading-relaxed mt-2">

@@ -27,7 +27,7 @@ export default function Testimonials() {
   ];
 
   return (
-    <section className="py-16 bg-white border-b border-[#ead8cf]">
+    <section className="py-16 bg-white border-b border-amber-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-12">
           <div className="flex items-center justify-center gap-1 text-amber-400 mb-2">
@@ -47,22 +47,22 @@ export default function Testimonials() {
           {reviews.map((r, idx) => (
             <div
               key={idx}
-              className="p-7 rounded-2xl bg-[#fdf6f2] border border-[#ead8cf] flex flex-col justify-between hover:shadow-lg hover:border-[#b94a2f] transition duration-300"
+              className="p-7 rounded-2xl bg-[#fffbeb] border border-amber-200 flex flex-col justify-between hover:shadow-lg hover:border-amber-400 transition duration-300"
             >
               <div>
-                <Quote className="w-8 h-8 text-[#e2b8aa] mb-3" />
+                <Quote className="w-8 h-8 text-amber-300 mb-3" />
                 <p className="text-xs sm:text-sm text-stone-700 leading-relaxed italic">
                   &ldquo;{r.text}&rdquo;
                 </p>
               </div>
 
-              <div className="pt-6 mt-6 border-t border-[#ead8cf]">
+              <div className="pt-6 mt-6 border-t border-amber-200">
                 <div className="flex items-center justify-between gap-2">
                   <div>
                     <h4 className="text-sm font-bold text-stone-900">{r.name}</h4>
                     <p className="text-xs text-stone-500">{r.role}</p>
                   </div>
-                  <span className="text-[10px] font-bold text-[#9e3b23] bg-[#fdf0eb] border border-[#f0cfc3] px-2 py-0.5 rounded-sm shrink-0">
+                  <span className="text-[10px] font-bold text-amber-950 bg-amber-100 border border-amber-300 px-2 py-0.5 rounded-sm shrink-0">
                     {r.service}
                   </span>
                 </div>

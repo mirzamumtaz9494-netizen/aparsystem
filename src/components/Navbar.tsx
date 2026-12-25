@@ -25,24 +25,24 @@ export default function Navbar() {
   ];
 
   return (
-    <header className="sticky top-0 z-50 bg-[#fffaf7]/95 backdrop-blur-md border-b border-[#ead8cf] shadow-xs">
+    <header className="sticky top-0 z-50 bg-[#fffdf5]/95 backdrop-blur-md border-b border-amber-200 shadow-xs">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-20">
           {/* Logo & Identity */}
           <Link href="/" className="flex items-center gap-3 group">
-            <div className="w-12 h-12 rounded-xl bg-[#b94a2f] flex items-center justify-center text-white shadow-md shadow-[#b94a2f]/25 group-hover:bg-[#9e3b23] transition">
+            <div className="w-12 h-12 rounded-xl bg-amber-400 flex items-center justify-center text-stone-950 shadow-md shadow-amber-500/25 group-hover:bg-amber-500 transition">
               <Laptop className="w-6 h-6" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <span className="text-2xl font-black tracking-tight text-stone-900 group-hover:text-[#b94a2f] transition">
-                  APAR<span className="text-[#b94a2f] font-bold">SYSTEMS</span>
+                <span className="text-2xl font-black tracking-tight text-stone-900 group-hover:text-amber-700 transition">
+                  APAR<span className="text-red-600 font-bold">SYSTEMS</span>
                 </span>
-                <span className="text-[10px] font-bold uppercase tracking-wider bg-amber-50 text-amber-800 border border-amber-300 px-1.5 py-0.5 rounded-sm">
+                <span className="text-[10px] font-bold uppercase tracking-wider bg-amber-100 text-amber-900 border border-amber-300 px-1.5 py-0.5 rounded-sm">
                   PRO
                 </span>
               </div>
-              <p className="text-[11px] font-medium text-stone-500 tracking-wide">
+              <p className="text-[11px] font-medium text-stone-600 tracking-wide">
                 Sales • Services • Rental • Upgradation • AMC
               </p>
             </div>
@@ -59,11 +59,11 @@ export default function Navbar() {
                   href={link.href}
                   className={`flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-semibold transition-colors ${
                     isActive
-                      ? 'bg-[#fdf0eb] text-[#b94a2f]'
-                      : 'text-stone-700 hover:text-[#b94a2f] hover:bg-[#fdf0eb]/60'
+                      ? 'bg-amber-100 text-amber-950 border border-amber-300/70'
+                      : 'text-stone-700 hover:text-amber-900 hover:bg-amber-50'
                   }`}
                 >
-                  <Icon className={`w-4 h-4 ${isActive ? 'text-[#b94a2f]' : 'text-stone-400'}`} />
+                  <Icon className={`w-4 h-4 ${isActive ? 'text-amber-700' : 'text-stone-500'}`} />
                   {link.name}
                 </Link>
               );
@@ -74,7 +74,7 @@ export default function Navbar() {
           <div className="hidden lg:flex items-center gap-3">
             <Link
               href="/book-repair"
-              className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-bold text-white bg-[#b94a2f] hover:bg-[#9e3b23] active:bg-[#832f1b] rounded-lg shadow-sm shadow-[#b94a2f]/25 transition"
+              className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-extrabold text-stone-950 bg-amber-400 hover:bg-amber-500 active:bg-amber-600 rounded-lg shadow-sm shadow-amber-500/30 transition"
             >
               <CalendarCheck className="w-4 h-4" />
               Book Repair
@@ -85,7 +85,7 @@ export default function Navbar() {
           <div className="flex lg:hidden items-center gap-2">
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-lg text-stone-600 hover:text-stone-900 hover:bg-[#fdf0eb] focus:outline-none"
+              className="p-2 rounded-lg text-stone-700 hover:text-stone-950 hover:bg-amber-100 focus:outline-none"
               aria-label="Toggle menu"
             >
               {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -96,7 +96,7 @@ export default function Navbar() {
 
       {/* Mobile Dropdown Menu */}
       {mobileMenuOpen && (
-        <div className="lg:hidden border-t border-[#ead8cf] bg-[#fffaf7] px-4 pt-3 pb-6 space-y-2 shadow-lg">
+        <div className="lg:hidden border-t border-amber-200 bg-[#fffdf5] px-4 pt-3 pb-6 space-y-2 shadow-lg">
           {navLinks.map((link) => {
             const Icon = link.icon;
             const isActive = pathname === link.href;
@@ -107,21 +107,21 @@ export default function Navbar() {
                 onClick={() => setMobileMenuOpen(false)}
                 className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-base font-semibold ${
                   isActive
-                    ? 'bg-[#fdf0eb] text-[#b94a2f]'
-                    : 'text-stone-800 hover:bg-[#fdf0eb]/60'
+                    ? 'bg-amber-100 text-amber-950'
+                    : 'text-stone-800 hover:bg-amber-50'
                 }`}
               >
-                <Icon className="w-5 h-5 text-[#b94a2f]" />
+                <Icon className="w-5 h-5 text-amber-700" />
                 {link.name}
               </Link>
             );
           })}
 
-          <div className="pt-4 border-t border-[#ead8cf] flex flex-col gap-2">
+          <div className="pt-4 border-t border-amber-200 flex flex-col gap-2">
             <Link
               href="/book-repair"
               onClick={() => setMobileMenuOpen(false)}
-              className="w-full text-center py-2.5 px-4 rounded-lg text-sm font-bold text-white bg-[#b94a2f] hover:bg-[#9e3b23]"
+              className="w-full text-center py-2.5 px-4 rounded-lg text-sm font-extrabold text-stone-950 bg-amber-400 hover:bg-amber-500"
             >
               Book Service / Free Diagnostics
             </Link>

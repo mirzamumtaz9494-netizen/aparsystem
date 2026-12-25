@@ -1,12 +1,12 @@
 @import "tailwindcss";
 
 :root {
-  --background: #fdf6f2;
+  --background: #fffbeb;
   --foreground: #1c1917;
-  --brand-primary: #b94a2f;
-  --brand-primary-hover: #9e3b23;
-  --brand-surface: #f7ebe4;
-  --brand-tint: #fdf0eb;
+  --brand-primary: #f59e0b;
+  --brand-primary-hover: #d97706;
+  --brand-surface: #fef3c7;
+  --brand-tint: #fffdf5;
 }
 
 body {
@@ -16,21 +16,21 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Custom scrollbars matched to warm terracotta & stone palette */
+/* Custom scrollbars matched to warm golden-yellow & stone palette */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #f7ebe4;
+  background: #fef3c7;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #d6b8aa;
+  background: #fcd34d;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #b94a2f;
+  background: #d97706;
 }

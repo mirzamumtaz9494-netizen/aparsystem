@@ -86,10 +86,10 @@ export default function ServiceEstimatorWidget() {
   };
 
   return (
-    <div className="bg-white rounded-3xl shadow-xl border border-[#ead8cf] p-6 sm:p-7 relative overflow-hidden">
+    <div className="bg-white rounded-3xl shadow-xl border border-amber-200 p-6 sm:p-7 relative overflow-hidden">
       {/* Top Header */}
-      <div className="flex items-center gap-3 mb-5 pb-4 border-b border-stone-100">
-        <div className="w-10 h-10 rounded-xl bg-[#b94a2f] text-white flex items-center justify-center font-bold shadow-md shadow-[#b94a2f]/25">
+      <div className="flex items-center gap-3 mb-5 pb-4 border-b border-amber-100">
+        <div className="w-10 h-10 rounded-xl bg-amber-400 text-stone-950 flex items-center justify-center font-bold shadow-md shadow-amber-500/25">
           <Wrench className="w-5 h-5" />
         </div>
         <div>
@@ -113,7 +113,7 @@ export default function ServiceEstimatorWidget() {
             <select
               value={deviceType}
               onChange={(e) => setDeviceType(e.target.value)}
-              className="w-full text-xs sm:text-sm font-semibold bg-[#fdf6f2] border border-[#ead8cf] text-stone-800 rounded-xl px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-[#b94a2f] focus:bg-white transition"
+              className="w-full text-xs sm:text-sm font-semibold bg-[#fffbeb] border border-amber-200 text-stone-800 rounded-xl px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:bg-white transition"
             >
               <option value="Laptop">Windows Laptop</option>
               <option value="MacBook">Apple MacBook / Pro</option>
@@ -130,7 +130,7 @@ export default function ServiceEstimatorWidget() {
             <select
               value={brand}
               onChange={(e) => setBrand(e.target.value)}
-              className="w-full text-xs sm:text-sm font-semibold bg-[#fdf6f2] border border-[#ead8cf] text-stone-800 rounded-lg px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-[#b94a2f] focus:bg-white transition"
+              className="w-full text-xs sm:text-sm font-semibold bg-[#fffbeb] border border-amber-200 text-stone-800 rounded-lg px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:bg-white transition"
             >
               <option value="Dell">Dell</option>
               <option value="HP">HP</option>
@@ -152,7 +152,7 @@ export default function ServiceEstimatorWidget() {
           <select
             value={issue}
             onChange={(e) => setIssue(e.target.value)}
-            className="w-full text-xs sm:text-sm font-semibold bg-[#fdf6f2] border border-[#ead8cf] text-stone-800 rounded-xl px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-[#b94a2f] focus:bg-white transition"
+            className="w-full text-xs sm:text-sm font-semibold bg-[#fffbeb] border border-amber-200 text-stone-800 rounded-xl px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:bg-white transition"
           >
             <option value="screen">Broken / Flickering Screen / Lines on Display</option>
             <option value="chip-level">No Power / Dead Motherboard / Charging Light Off</option>
@@ -165,13 +165,13 @@ export default function ServiceEstimatorWidget() {
         </div>
 
         {/* Service Scope Card (NO COSTS - Pure Service Details) */}
-        <div className="bg-[#fdf0eb] rounded-2xl p-4 border border-[#f0cfc3] space-y-2.5">
+        <div className="bg-amber-50 rounded-2xl p-4 border border-amber-200 space-y-2.5">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-bold text-[#9e3b23] uppercase tracking-wider">
+            <span className="text-[11px] font-bold text-amber-900 uppercase tracking-wider">
               Service Scope &amp; Details
             </span>
-            <div className="flex items-center gap-1 text-[11px] font-bold text-stone-700 bg-white px-2 py-0.5 rounded-md border border-[#f0cfc3] shadow-2xs">
-              <Clock className="w-3.5 h-3.5 text-[#b94a2f]" />
+            <div className="flex items-center gap-1 text-[11px] font-bold text-stone-700 bg-white px-2 py-0.5 rounded-md border border-amber-200 shadow-2xs">
+              <Clock className="w-3.5 h-3.5 text-amber-700" />
               <span>Turnaround: {currentService.time}</span>
             </div>
           </div>
@@ -184,7 +184,7 @@ export default function ServiceEstimatorWidget() {
             {currentService.scope}
           </p>
 
-          <div className="pt-2 border-t border-[#f0cfc3] flex flex-wrap items-center justify-between gap-2 text-[11px] font-medium text-stone-700">
+          <div className="pt-2 border-t border-amber-200/80 flex flex-wrap items-center justify-between gap-2 text-[11px] font-medium text-stone-700">
             <span className="flex items-center gap-1.5 text-emerald-700 font-bold">
               <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
               {currentService.warranty}
@@ -198,7 +198,7 @@ export default function ServiceEstimatorWidget() {
         {/* Guarantees */}
         <div className="flex items-center justify-between text-[11px] text-stone-600 px-1">
           <span className="flex items-center gap-1">
-            <ShieldCheck className="w-3.5 h-3.5 text-[#b94a2f] shrink-0" />
+            <ShieldCheck className="w-3.5 h-3.5 text-amber-700 shrink-0" />
             No-Fix, No-Fee Guarantee
           </span>
           <span className="text-stone-400">•</span>
@@ -208,7 +208,7 @@ export default function ServiceEstimatorWidget() {
         {/* Submit CTA */}
         <button
           type="submit"
-          className="w-full flex items-center justify-center gap-2 py-3.5 px-4 bg-[#b94a2f] hover:bg-[#9e3b23] active:bg-[#832f1b] text-white font-bold text-xs sm:text-sm rounded-xl shadow-lg shadow-[#b94a2f]/25 transition"
+          className="w-full flex items-center justify-center gap-2 py-3.5 px-4 bg-amber-400 hover:bg-amber-500 active:bg-amber-600 text-stone-950 font-extrabold text-xs sm:text-sm rounded-xl shadow-lg shadow-amber-500/25 transition"
         >
           Book This Service / Free Diagnostics
           <ArrowRight className="w-4 h-4" />
